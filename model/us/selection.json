@@ -1,0 +1,502 @@
+{
+  "rows": 247810,
+  "positive": 111520,
+  "examRows": 2951,
+  "examHits": 1225,
+  "choice": {
+    "threshold": -0.3,
+    "hits": 2694,
+    "flags": 441,
+    "wrong": 756
+  },
+  "dev": [
+    {
+      "threshold": -2.0,
+      "hits": 3233,
+      "flags": 2354,
+      "wrong": 2533
+    },
+    {
+      "threshold": -1.95,
+      "hits": 3226,
+      "flags": 2259,
+      "wrong": 2464
+    },
+    {
+      "threshold": -1.9,
+      "hits": 3217,
+      "flags": 2177,
+      "wrong": 2404
+    },
+    {
+      "threshold": -1.85,
+      "hits": 3201,
+      "flags": 2094,
+      "wrong": 2338
+    },
+    {
+      "threshold": -1.8,
+      "hits": 3195,
+      "flags": 2018,
+      "wrong": 2273
+    },
+    {
+      "threshold": -1.75,
+      "hits": 3184,
+      "flags": 1941,
+      "wrong": 2196
+    },
+    {
+      "threshold": -1.7,
+      "hits": 3169,
+      "flags": 1869,
+      "wrong": 2127
+    },
+    {
+      "threshold": -1.65,
+      "hits": 3163,
+      "flags": 1786,
+      "wrong": 2061
+    },
+    {
+      "threshold": -1.6,
+      "hits": 3154,
+      "flags": 1723,
+      "wrong": 1994
+    },
+    {
+      "threshold": -1.55,
+      "hits": 3137,
+      "flags": 1647,
+      "wrong": 1932
+    },
+    {
+      "threshold": -1.5,
+      "hits": 3125,
+      "flags": 1565,
+      "wrong": 1878
+    },
+    {
+      "threshold": -1.45,
+      "hits": 3111,
+      "flags": 1500,
+      "wrong": 1822
+    },
+    {
+      "threshold": -1.4,
+      "hits": 3103,
+      "flags": 1434,
+      "wrong": 1754
+    },
+    {
+      "threshold": -1.35,
+      "hits": 3090,
+      "flags": 1349,
+      "wrong": 1675
+    },
+    {
+      "threshold": -1.3,
+      "hits": 3076,
+      "flags": 1277,
+      "wrong": 1611
+    },
+    {
+      "threshold": -1.25,
+      "hits": 3059,
+      "flags": 1222,
+      "wrong": 1552
+    },
+    {
+      "threshold": -1.2,
+      "hits": 3048,
+      "flags": 1165,
+      "wrong": 1506
+    },
+    {
+      "threshold": -1.15,
+      "hits": 3033,
+      "flags": 1106,
+      "wrong": 1452
+    },
+    {
+      "threshold": -1.1,
+      "hits": 3018,
+      "flags": 1060,
+      "wrong": 1416
+    },
+    {
+      "threshold": -1.05,
+      "hits": 2996,
+      "flags": 1008,
+      "wrong": 1370
+    },
+    {
+      "threshold": -1.0,
+      "hits": 2979,
+      "flags": 960,
+      "wrong": 1322
+    },
+    {
+      "threshold": -0.95,
+      "hits": 2959,
+      "flags": 908,
+      "wrong": 1289
+    },
+    {
+      "threshold": -0.9,
+      "hits": 2937,
+      "flags": 873,
+      "wrong": 1249
+    },
+    {
+      "threshold": -0.85,
+      "hits": 2926,
+      "flags": 824,
+      "wrong": 1199
+    },
+    {
+      "threshold": -0.8,
+      "hits": 2907,
+      "flags": 764,
+      "wrong": 1153
+    },
+    {
+      "threshold": -0.75,
+      "hits": 2893,
+      "flags": 719,
+      "wrong": 1105
+    },
+    {
+      "threshold": -0.7,
+      "hits": 2874,
+      "flags": 679,
+      "wrong": 1054
+    },
+    {
+      "threshold": -0.65,
+      "hits": 2860,
+      "flags": 642,
+      "wrong": 1008
+    },
+    {
+      "threshold": -0.6,
+      "hits": 2839,
+      "flags": 616,
+      "wrong": 984
+    },
+    {
+      "threshold": -0.55,
+      "hits": 2821,
+      "flags": 586,
+      "wrong": 948
+    },
+    {
+      "threshold": -0.5,
+      "hits": 2797,
+      "flags": 550,
+      "wrong": 911
+    },
+    {
+      "threshold": -0.45,
+      "hits": 2772,
+      "flags": 523,
+      "wrong": 873
+    },
+    {
+      "threshold": -0.4,
+      "hits": 2745,
+      "flags": 498,
+      "wrong": 834
+    },
+    {
+      "threshold": -0.35,
+      "hits": 2716,
+      "flags": 465,
+      "wrong": 796
+    },
+    {
+      "threshold": -0.3,
+      "hits": 2694,
+      "flags": 441,
+      "wrong": 756
+    },
+    {
+      "threshold": -0.25,
+      "hits": 2671,
+      "flags": 426,
+      "wrong": 734
+    },
+    {
+      "threshold": -0.2,
+      "hits": 2643,
+      "flags": 408,
+      "wrong": 703
+    },
+    {
+      "threshold": -0.15,
+      "hits": 2617,
+      "flags": 372,
+      "wrong": 658
+    },
+    {
+      "threshold": -0.1,
+      "hits": 2594,
+      "flags": 350,
+      "wrong": 627
+    },
+    {
+      "threshold": -0.05,
+      "hits": 2557,
+      "flags": 332,
+      "wrong": 590
+    },
+    {
+      "threshold": 0.0,
+      "hits": 2528,
+      "flags": 318,
+      "wrong": 563
+    },
+    {
+      "threshold": 0.05,
+      "hits": 2501,
+      "flags": 300,
+      "wrong": 536
+    },
+    {
+      "threshold": 0.1,
+      "hits": 2471,
+      "flags": 286,
+      "wrong": 500
+    },
+    {
+      "threshold": 0.15,
+      "hits": 2443,
+      "flags": 273,
+      "wrong": 469
+    },
+    {
+      "threshold": 0.2,
+      "hits": 2403,
+      "flags": 255,
+      "wrong": 445
+    },
+    {
+      "threshold": 0.25,
+      "hits": 2370,
+      "flags": 235,
+      "wrong": 418
+    },
+    {
+      "threshold": 0.3,
+      "hits": 2342,
+      "flags": 218,
+      "wrong": 391
+    },
+    {
+      "threshold": 0.35,
+      "hits": 2300,
+      "flags": 199,
+      "wrong": 369
+    },
+    {
+      "threshold": 0.4,
+      "hits": 2264,
+      "flags": 194,
+      "wrong": 354
+    },
+    {
+      "threshold": 0.45,
+      "hits": 2230,
+      "flags": 186,
+      "wrong": 337
+    },
+    {
+      "threshold": 0.5,
+      "hits": 2200,
+      "flags": 179,
+      "wrong": 324
+    },
+    {
+      "threshold": 0.55,
+      "hits": 2168,
+      "flags": 169,
+      "wrong": 302
+    },
+    {
+      "threshold": 0.6,
+      "hits": 2142,
+      "flags": 160,
+      "wrong": 282
+    },
+    {
+      "threshold": 0.65,
+      "hits": 2110,
+      "flags": 150,
+      "wrong": 266
+    },
+    {
+      "threshold": 0.7,
+      "hits": 2079,
+      "flags": 134,
+      "wrong": 246
+    },
+    {
+      "threshold": 0.75,
+      "hits": 2039,
+      "flags": 125,
+      "wrong": 234
+    },
+    {
+      "threshold": 0.8,
+      "hits": 2018,
+      "flags": 119,
+      "wrong": 222
+    },
+    {
+      "threshold": 0.85,
+      "hits": 1980,
+      "flags": 109,
+      "wrong": 209
+    },
+    {
+      "threshold": 0.9,
+      "hits": 1947,
+      "flags": 102,
+      "wrong": 197
+    },
+    {
+      "threshold": 0.95,
+      "hits": 1915,
+      "flags": 99,
+      "wrong": 189
+    },
+    {
+      "threshold": 1.0,
+      "hits": 1880,
+      "flags": 91,
+      "wrong": 176
+    },
+    {
+      "threshold": 1.05,
+      "hits": 1852,
+      "flags": 86,
+      "wrong": 167
+    },
+    {
+      "threshold": 1.1,
+      "hits": 1817,
+      "flags": 82,
+      "wrong": 160
+    },
+    {
+      "threshold": 1.15,
+      "hits": 1775,
+      "flags": 78,
+      "wrong": 146
+    },
+    {
+      "threshold": 1.2,
+      "hits": 1736,
+      "flags": 75,
+      "wrong": 135
+    },
+    {
+      "threshold": 1.25,
+      "hits": 1706,
+      "flags": 72,
+      "wrong": 125
+    },
+    {
+      "threshold": 1.3,
+      "hits": 1674,
+      "flags": 66,
+      "wrong": 115
+    },
+    {
+      "threshold": 1.35,
+      "hits": 1645,
+      "flags": 63,
+      "wrong": 109
+    },
+    {
+      "threshold": 1.4,
+      "hits": 1611,
+      "flags": 60,
+      "wrong": 101
+    },
+    {
+      "threshold": 1.45,
+      "hits": 1578,
+      "flags": 57,
+      "wrong": 90
+    },
+    {
+      "threshold": 1.5,
+      "hits": 1549,
+      "flags": 53,
+      "wrong": 84
+    },
+    {
+      "threshold": 1.55,
+      "hits": 1522,
+      "flags": 52,
+      "wrong": 78
+    },
+    {
+      "threshold": 1.6,
+      "hits": 1496,
+      "flags": 48,
+      "wrong": 74
+    },
+    {
+      "threshold": 1.65,
+      "hits": 1464,
+      "flags": 44,
+      "wrong": 72
+    },
+    {
+      "threshold": 1.7,
+      "hits": 1442,
+      "flags": 42,
+      "wrong": 69
+    },
+    {
+      "threshold": 1.75,
+      "hits": 1421,
+      "flags": 35,
+      "wrong": 61
+    },
+    {
+      "threshold": 1.8,
+      "hits": 1387,
+      "flags": 35,
+      "wrong": 55
+    },
+    {
+      "threshold": 1.85,
+      "hits": 1364,
+      "flags": 33,
+      "wrong": 49
+    },
+    {
+      "threshold": 1.9,
+      "hits": 1331,
+      "flags": 32,
+      "wrong": 47
+    },
+    {
+      "threshold": 1.95,
+      "hits": 1309,
+      "flags": 30,
+      "wrong": 43
+    },
+    {
+      "threshold": 2.0,
+      "hits": 1282,
+      "flags": 29,
+      "wrong": 43
+    }
+  ],
+  "usRows": 979,
+  "usPositive": 408
+}

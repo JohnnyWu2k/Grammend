@@ -14,6 +14,7 @@ if (split === "test") {
   const expectedHashes = multisource ? [
     "ae3c7adb1f0e34abd1927958807c9e6537369f2d79c6e4943f7ce6d249ad5437", // 115 exam prompts
     "e409301fca914c09b0e30fe2ff61810e57498435be9c4f564394c6efb2afb22b", // 2026 England KS1 and KS2
+    "a0e7f2f4b078e918748a0615b97b41883a3697727f43c59e4ff8dea11dd4a4de", // US civics 2008 unique prompts
     "dfa8244fcbf1a0ef70dd46f56d9125775eaa22ec82d74e35572256aae502281e",
     "0757f901239558519081e3acd06ac6685ff62dea97386006261c19c5e6b1e1b2",
   ] : [frozen.sha256];

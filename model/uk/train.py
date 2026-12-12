@@ -10,12 +10,16 @@ data = np.frombuffer(subprocess.check_output(['bun','model/uk/features.ts']),dty
 assert np.isfinite(data).all()
 src, clean, y = data[:,:3].T
 x = data[:,3:]
-train = src < 3
+us = os.getenv('US_CIVICS') == '1'
+if us:
+    here = here.parent / 'us'
+    assert (src==4).any()
+train = src != 3
 dev = src == 3
 assert (src==1).sum()>0 and dev.any()
 model = HistGradientBoostingClassifier(max_iter=120, learning_rate=.09, max_leaf_nodes=23,
     min_samples_leaf=45, l2_regularization=2, early_stopping=False, random_state=204)
-model.fit(x[train],y[train],sample_weight=np.where(src[train]==1,3.,1.))
+model.fit(x[train],y[train],sample_weight=np.where(np.isin(src[train],[1,4]),3.,1.))
 scores = model.decision_function(x[dev])
 metrics = []
 for i in range(-40,41):
@@ -32,6 +36,9 @@ for tree, in model._predictors:
         [int(n['feature_idx']),float(n['num_threshold']),int(n['left']),int(n['right'])] for n in tree.nodes])
 result = dict(bias=model._baseline_prediction.item(),threshold=choice['threshold'],trees=trees)
 report = dict(rows=int(train.sum()),positive=int(y[train].sum()),examRows=int((src==1).sum()),examHits=int(y[src==1].sum()),choice=choice,dev=metrics)
+if us:
+    report['usRows'] = int((src==4).sum())
+    report['usPositive'] = int(y[src==4].sum())
 (here/'selection.json').write_text(json.dumps(report,indent=2)+'\n')
 Path('src/data/english-verb-trees.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
 print({k:v for k,v in report.items() if k!='dev'})

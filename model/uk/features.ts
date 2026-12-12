@@ -12,7 +12,9 @@ const model = readEnglishModel(await Bun.file("src/data/english-context.bin").ar
     process.stdout.write(new Uint8Array(new Float32Array([source, clean, hit, ...features]).buffer));
   },
 });
-for (const path of ["expanded/english/confidence.jsonl", "global/train.jsonl", "global/other.jsonl", "english/cases-dev.jsonl"]) {
+const files = ["expanded/english/confidence.jsonl", "global/train.jsonl", "global/other.jsonl", "english/cases-dev.jsonl"];
+if (process.env.US_CIVICS === "1") files.push("us/train.jsonl");
+for (const path of files) {
   for await (const line of createInterface({ input: createReadStream("model/.corpus/" + path) })) {
     const row = JSON.parse(line);
     const [damaged, expected] = source ? row.slice(1) : row;

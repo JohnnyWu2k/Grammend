@@ -75,3 +75,8 @@ https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Sources and SHA-256 digests are listed in model/uk/sources.json.
 The 2026 materials were reserved for evaluation. Logos, illustrations and
 reading passages are excluded.
+
+USCIS civics test (2025), U.S. federal English questions via USAHello.
+2008 questions via Smithsonian Preparing for the Oath were used for evaluation.
+No translations, multimedia, feedback or study guides are bundled.
+See model/us for source links and hashes.
