@@ -1,0 +1,29 @@
+{
+  "size": 716,
+  "past": 365,
+  "previous": {
+    "total_hits": 622,
+    "past_hits": 335,
+    "present_hits": 287
+  },
+  "current": {
+    "total_hits": 620,
+    "past_hits": 333,
+    "present_hits": 287
+  },
+  "fiction": {
+    "total_hits": 395,
+    "past_hits": 311,
+    "present_hits": 84
+  },
+  "control": {
+    "total_hits": 619,
+    "past_hits": 293,
+    "present_hits": 326
+  },
+  "combined": {
+    "total_hits": 619,
+    "past_hits": 295,
+    "present_hits": 324
+  }
+}

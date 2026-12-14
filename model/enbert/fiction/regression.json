@@ -1,0 +1,16 @@
+{
+  "review": {
+    "errors": 50,
+    "hits": 47,
+    "strict": 46,
+    "clean": 60,
+    "flags": 4
+  },
+  "strict_budget": {
+    "errors": 50,
+    "hits": 46,
+    "strict": 46,
+    "clean": 60,
+    "flags": 1
+  }
+}

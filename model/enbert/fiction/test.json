@@ -1,0 +1,151 @@
+{
+  "control": {
+    "policy": {
+      "review": [
+        0.5,
+        0.5
+      ],
+      "strict_budget": [
+        2.5,
+        3.625
+      ]
+    },
+    "review": {
+      "usage": {
+        "pairs": 184,
+        "hits": 169,
+        "strict": 154,
+        "flags": 21,
+        "extra": 16
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1044,
+        "strict": 980,
+        "flags": 77,
+        "extra": 86
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 347,
+        "strict": 326,
+        "flags": 29,
+        "extra": 37
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 528,
+        "strict": 500,
+        "flags": 27,
+        "extra": 33
+      }
+    },
+    "strict_budget": {
+      "usage": {
+        "pairs": 184,
+        "hits": 162,
+        "strict": 159,
+        "flags": 5,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 769,
+        "strict": 758,
+        "flags": 24,
+        "extra": 19
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 205,
+        "strict": 203,
+        "flags": 10,
+        "extra": 7
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 402,
+        "strict": 396,
+        "flags": 9,
+        "extra": 8
+      }
+    }
+  },
+  "combined": {
+    "policy": {
+      "review": [
+        0.5,
+        0.5
+      ],
+      "strict_budget": [
+        2.5,
+        3.75
+      ]
+    },
+    "review": {
+      "usage": {
+        "pairs": 184,
+        "hits": 169,
+        "strict": 155,
+        "flags": 21,
+        "extra": 15
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1043,
+        "strict": 983,
+        "flags": 79,
+        "extra": 84
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 346,
+        "strict": 327,
+        "flags": 29,
+        "extra": 37
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 528,
+        "strict": 501,
+        "flags": 29,
+        "extra": 32
+      }
+    },
+    "strict_budget": {
+      "usage": {
+        "pairs": 184,
+        "hits": 162,
+        "strict": 159,
+        "flags": 5,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 763,
+        "strict": 753,
+        "flags": 23,
+        "extra": 18
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 199,
+        "strict": 197,
+        "flags": 10,
+        "extra": 7
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 402,
+        "strict": 397,
+        "flags": 8,
+        "extra": 7
+      }
+    }
+  },
+  "fiction_only": {
+    "total": 15000,
+    "hits": 12719,
+    "loss": 0.4003067910671234
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "additional": 9147,
+  "regularization": 3000,
+  "development": {
+    "spelling": {
+      "n": 592,
+      "coverage": 592,
+      "hit": 577
+    },
+    "all": {
+      "n": 1224,
+      "coverage": 1224,
+      "hit": 1169
+    },
+    "verb": {
+      "n": 441,
+      "coverage": 441,
+      "hit": 405
+    },
+    "usage": {
+      "n": 191,
+      "coverage": 191,
+      "hit": 187
+    }
+  }
+}
