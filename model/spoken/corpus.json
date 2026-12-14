@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "reused:tatoeba": 71052,
+    "train:crosswoz:usr": 31522,
+    "train:crosswoz:sys": 22681,
+    "dev:crosswoz:usr": 3079,
+    "dev:crosswoz:sys": 2117,
+    "test:crosswoz:usr": 3015,
+    "test:crosswoz:sys": 2104
+  },
+  "sha256": "d903b1a935cf6a3d6ea9f5f0fc1d5a063593785b5eea4e1377c05bd12b101468"
+}
