@@ -1,0 +1,172 @@
+{
+  "best": {
+    "weight": 0.75,
+    "threshold": 0.65,
+    "hits": 10057,
+    "flags": 74,
+    "extra": 146
+  },
+  "dev": {
+    "baseline": {
+      "tatoeba": {
+        "clean": 3000,
+        "corrupt": 2931,
+        "flags": 15,
+        "hits": 2227,
+        "extra": 34
+      },
+      "globalvoices": {
+        "clean": 2891,
+        "corrupt": 2874,
+        "flags": 5,
+        "hits": 2409,
+        "extra": 16
+      },
+      "wikinews": {
+        "clean": 3000,
+        "corrupt": 3000,
+        "flags": 25,
+        "hits": 2453,
+        "extra": 39
+      },
+      "wikipedia": {
+        "clean": 3000,
+        "corrupt": 3000,
+        "flags": 41,
+        "hits": 2415,
+        "extra": 58
+      }
+    },
+    "standalone": {
+      "tatoeba": {
+        "clean": 3000,
+        "corrupt": 2931,
+        "flags": 6,
+        "hits": 2284,
+        "extra": 31
+      },
+      "globalvoices": {
+        "clean": 2891,
+        "corrupt": 2874,
+        "flags": 11,
+        "hits": 2459,
+        "extra": 22
+      },
+      "wikinews": {
+        "clean": 3000,
+        "corrupt": 3000,
+        "flags": 22,
+        "hits": 2601,
+        "extra": 36
+      },
+      "wikipedia": {
+        "clean": 3000,
+        "corrupt": 3000,
+        "flags": 28,
+        "hits": 2568,
+        "extra": 38
+      }
+    },
+    "combined": {
+      "tatoeba": {
+        "clean": 3000,
+        "corrupt": 2931,
+        "flags": 13,
+        "hits": 2336,
+        "extra": 39
+      },
+      "globalvoices": {
+        "clean": 2891,
+        "corrupt": 2874,
+        "flags": 10,
+        "hits": 2489,
+        "extra": 24
+      },
+      "wikinews": {
+        "clean": 3000,
+        "corrupt": 3000,
+        "flags": 22,
+        "hits": 2648,
+        "extra": 40
+      },
+      "wikipedia": {
+        "clean": 3000,
+        "corrupt": 3000,
+        "flags": 29,
+        "hits": 2584,
+        "extra": 43
+      }
+    }
+  },
+  "test": {
+    "baseline": {
+      "tatoeba": {
+        "clean": 3000,
+        "corrupt": 2932,
+        "flags": 8,
+        "hits": 2215,
+        "extra": 25
+      },
+      "globalvoices": {
+        "clean": 2974,
+        "corrupt": 2957,
+        "flags": 11,
+        "hits": 2517,
+        "extra": 22
+      },
+      "wikipedia": {
+        "clean": 3000,
+        "corrupt": 2999,
+        "flags": 58,
+        "hits": 2364,
+        "extra": 72
+      }
+    },
+    "standalone": {
+      "tatoeba": {
+        "clean": 3000,
+        "corrupt": 2932,
+        "flags": 4,
+        "hits": 2318,
+        "extra": 29
+      },
+      "globalvoices": {
+        "clean": 2974,
+        "corrupt": 2957,
+        "flags": 10,
+        "hits": 2585,
+        "extra": 25
+      },
+      "wikipedia": {
+        "clean": 3000,
+        "corrupt": 2999,
+        "flags": 26,
+        "hits": 2549,
+        "extra": 41
+      }
+    },
+    "combined": {
+      "tatoeba": {
+        "clean": 3000,
+        "corrupt": 2932,
+        "flags": 7,
+        "hits": 2364,
+        "extra": 32
+      },
+      "globalvoices": {
+        "clean": 2974,
+        "corrupt": 2957,
+        "flags": 11,
+        "hits": 2617,
+        "extra": 27
+      },
+      "wikipedia": {
+        "clean": 3000,
+        "corrupt": 2999,
+        "flags": 34,
+        "hits": 2563,
+        "extra": 47
+      }
+    }
+  }
+}
