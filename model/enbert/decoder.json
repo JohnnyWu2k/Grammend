@@ -1,0 +1,80 @@
+{
+  "l2": 1000,
+  "roles": [
+    "a",
+    "affect",
+    "am",
+    "an",
+    "are",
+    "base",
+    "base/participle",
+    "base/participle/past",
+    "brake",
+    "by",
+    "did",
+    "do",
+    "does",
+    "effect",
+    "except",
+    "flour",
+    "flower",
+    "grate",
+    "great",
+    "had",
+    "has",
+    "have",
+    "here",
+    "ing",
+    "is",
+    "loose",
+    "meat",
+    "participle",
+    "participle/past",
+    "past",
+    "peace",
+    "piece",
+    "quiet",
+    "quite",
+    "red",
+    "reed",
+    "right",
+    "sail",
+    "sale",
+    "than",
+    "their",
+    "then",
+    "there",
+    "third",
+    "to",
+    "too",
+    "two",
+    "was",
+    "weak",
+    "weather",
+    "week",
+    "were",
+    "whether"
+  ],
+  "dev": {
+    "spelling": {
+      "n": 592,
+      "coverage": 592,
+      "hit": 577
+    },
+    "all": {
+      "n": 1224,
+      "coverage": 1224,
+      "hit": 1170
+    },
+    "verb": {
+      "n": 441,
+      "coverage": 441,
+      "hit": 406
+    },
+    "usage": {
+      "n": 191,
+      "coverage": 191,
+      "hit": 187
+    }
+  }
+}

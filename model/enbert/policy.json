@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "recall": 1.75,
+    "review": 2.25,
+    "conservative": 9.0
+  },
+  "trained": {
+    "recall": 0.25,
+    "review": 0.5,
+    "conservative": 3.5
+  }
+}

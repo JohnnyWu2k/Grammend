@@ -1,0 +1,290 @@
+{
+  "baseline": {
+    "known_position": {
+      "usage": {
+        "n": 184,
+        "coverage": 184,
+        "hit": 182
+      },
+      "all": {
+        "n": 1149,
+        "coverage": 1149,
+        "hit": 1097
+      },
+      "verb": {
+        "n": 415,
+        "coverage": 415,
+        "hit": 374
+      },
+      "spelling": {
+        "n": 550,
+        "coverage": 550,
+        "hit": 541
+      }
+    },
+    "full": {
+      "usage": {
+        "pairs": 184,
+        "hits": 182,
+        "strict": 131,
+        "flags": 51,
+        "extra": 51
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1093,
+        "strict": 827,
+        "flags": 301,
+        "extra": 307
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 372,
+        "strict": 286,
+        "flags": 116,
+        "extra": 117
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 539,
+        "strict": 410,
+        "flags": 134,
+        "extra": 139
+      }
+    },
+    "recall": {
+      "usage": {
+        "pairs": 184,
+        "hits": 180,
+        "strict": 163,
+        "flags": 18,
+        "extra": 17
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1028,
+        "strict": 943,
+        "flags": 107,
+        "extra": 120
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 340,
+        "strict": 312,
+        "flags": 41,
+        "extra": 56
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 508,
+        "strict": 468,
+        "flags": 48,
+        "extra": 47
+      }
+    },
+    "review": {
+      "usage": {
+        "pairs": 184,
+        "hits": 179,
+        "strict": 165,
+        "flags": 15,
+        "extra": 14
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1010,
+        "strict": 942,
+        "flags": 85,
+        "extra": 105
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 333,
+        "strict": 315,
+        "flags": 34,
+        "extra": 47
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 498,
+        "strict": 462,
+        "flags": 36,
+        "extra": 44
+      }
+    },
+    "conservative": {
+      "usage": {
+        "pairs": 184,
+        "hits": 68,
+        "strict": 68,
+        "flags": 2,
+        "extra": 2
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 351,
+        "strict": 348,
+        "flags": 17,
+        "extra": 18
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 48,
+        "strict": 48,
+        "flags": 4,
+        "extra": 6
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 235,
+        "strict": 232,
+        "flags": 11,
+        "extra": 10
+      }
+    }
+  },
+  "trained": {
+    "known_position": {
+      "usage": {
+        "n": 184,
+        "coverage": 184,
+        "hit": 181
+      },
+      "all": {
+        "n": 1149,
+        "coverage": 1149,
+        "hit": 1102
+      },
+      "verb": {
+        "n": 415,
+        "coverage": 415,
+        "hit": 380
+      },
+      "spelling": {
+        "n": 550,
+        "coverage": 550,
+        "hit": 541
+      }
+    },
+    "full": {
+      "usage": {
+        "pairs": 184,
+        "hits": 181,
+        "strict": 131,
+        "flags": 53,
+        "extra": 50
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1098,
+        "strict": 844,
+        "flags": 297,
+        "extra": 289
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 378,
+        "strict": 297,
+        "flags": 108,
+        "extra": 106
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 539,
+        "strict": 416,
+        "flags": 136,
+        "extra": 133
+      }
+    },
+    "recall": {
+      "usage": {
+        "pairs": 184,
+        "hits": 180,
+        "strict": 162,
+        "flags": 24,
+        "extra": 18
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1065,
+        "strict": 981,
+        "flags": 111,
+        "extra": 113
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 352,
+        "strict": 329,
+        "flags": 42,
+        "extra": 45
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 533,
+        "strict": 490,
+        "flags": 45,
+        "extra": 50
+      }
+    },
+    "review": {
+      "usage": {
+        "pairs": 184,
+        "hits": 180,
+        "strict": 163,
+        "flags": 23,
+        "extra": 17
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1052,
+        "strict": 984,
+        "flags": 92,
+        "extra": 94
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 344,
+        "strict": 325,
+        "flags": 34,
+        "extra": 40
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 528,
+        "strict": 496,
+        "flags": 35,
+        "extra": 37
+      }
+    },
+    "conservative": {
+      "usage": {
+        "pairs": 184,
+        "hits": 156,
+        "strict": 152,
+        "flags": 3,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 454,
+        "strict": 450,
+        "flags": 17,
+        "extra": 12
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 187,
+        "strict": 187,
+        "flags": 6,
+        "extra": 3
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 111,
+        "strict": 111,
+        "flags": 8,
+        "extra": 5
+      }
+    }
+  }
+}

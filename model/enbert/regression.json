@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "errors": 50,
+    "hits": 40,
+    "strict": 40,
+    "clean": 60,
+    "flags": 1
+  },
+  "review": {
+    "errors": 50,
+    "hits": 47,
+    "strict": 46,
+    "clean": 60,
+    "flags": 4
+  }
+}
