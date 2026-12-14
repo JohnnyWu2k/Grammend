@@ -1,0 +1,25 @@
+{
+  "train": 8789,
+  "examples": 85143,
+  "positive": 4353,
+  "iterations": 65,
+  "threshold": 1.0,
+  "results": {
+    "daily": {
+      "clean": 950,
+      "flags": 4,
+      "corrupt": 947,
+      "hits": 885,
+      "extra": 13,
+      "only": 879
+    },
+    "formal": {
+      "clean": 950,
+      "flags": 12,
+      "corrupt": 950,
+      "hits": 913,
+      "extra": 19,
+      "only": 902
+    }
+  }
+}

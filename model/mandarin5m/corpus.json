@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "dev:tatoeba": 3000,
+    "dev:globalvoices": 2891,
+    "dev:wikinews": 3000,
+    "test:tatoeba": 3000,
+    "test:globalvoices": 2974,
+    "train:tatoeba": 71052,
+    "train:globalvoices": 31417,
+    "train:wikinews": 59889,
+    "train:wikipedia": 4837642,
+    "test:wikipedia": 3000,
+    "dev:wikipedia": 3000
+  },
+  "train": "2b8bb7160ba69b1ffb48e3b95555cd3151bb53db2680c441bec9513d7aa9e120",
+  "evaluation": "63acb6ac2a7457cdf1601e52c44e8c3bb48fa444b434b89dfaf41363f1cb1db5"
+}

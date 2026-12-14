@@ -1,0 +1,113 @@
+{
+  "winner": {
+    "reward": 0.75,
+    "penalty": 2,
+    "threshold": 1
+  },
+  "dev": [
+    {
+      "name": "crosswoz",
+      "before": {
+        "clean": 5196,
+        "corrupt": 5181,
+        "flags": 53,
+        "hits": 4064,
+        "extra": 82
+      },
+      "after": {
+        "clean": 5196,
+        "corrupt": 5181,
+        "flags": 10,
+        "hits": 4474,
+        "extra": 59
+      }
+    },
+    {
+      "name": "tatoeba",
+      "before": {
+        "clean": 3000,
+        "corrupt": 2931,
+        "flags": 13,
+        "hits": 2336,
+        "extra": 39
+      },
+      "after": {
+        "clean": 3000,
+        "corrupt": 2931,
+        "flags": 12,
+        "hits": 2383,
+        "extra": 38
+      }
+    }
+  ],
+  "test": [
+    {
+      "name": "crosswoz",
+      "before": {
+        "clean": 5119,
+        "corrupt": 5106,
+        "flags": 36,
+        "hits": 3965,
+        "extra": 65
+      },
+      "after": {
+        "clean": 5119,
+        "corrupt": 5106,
+        "flags": 1,
+        "hits": 4376,
+        "extra": 32
+      }
+    },
+    {
+      "name": "tatoeba",
+      "before": {
+        "clean": 3000,
+        "corrupt": 2932,
+        "flags": 7,
+        "hits": 2364,
+        "extra": 32
+      },
+      "after": {
+        "clean": 3000,
+        "corrupt": 2932,
+        "flags": 8,
+        "hits": 2413,
+        "extra": 32
+      }
+    },
+    {
+      "name": "globalvoices",
+      "before": {
+        "clean": 2974,
+        "corrupt": 2957,
+        "flags": 11,
+        "hits": 2617,
+        "extra": 27
+      },
+      "after": {
+        "clean": 2974,
+        "corrupt": 2957,
+        "flags": 11,
+        "hits": 2619,
+        "extra": 24
+      }
+    },
+    {
+      "name": "wikipedia",
+      "before": {
+        "clean": 3000,
+        "corrupt": 2999,
+        "flags": 34,
+        "hits": 2563,
+        "extra": 47
+      },
+      "after": {
+        "clean": 3000,
+        "corrupt": 2999,
+        "flags": 30,
+        "hits": 2536,
+        "extra": 40
+      }
+    }
+  ]
+}
