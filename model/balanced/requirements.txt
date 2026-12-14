@@ -1,0 +1,6 @@
+opencc==1.4.2
+pyarrow==26.0.1
+numpy==2.3.5
+scikit-learn==1.8.0
+onnx==1.23.2
+onnxruntime==1.32.0

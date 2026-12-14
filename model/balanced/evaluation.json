@@ -1,0 +1,193 @@
+{
+  "rankerSha256": "0d48adecbe431b3eb0908151c3d749c30dfedebc36c84db2df15621f86077059",
+  "test": {
+    "general": {
+      "daily": {
+        "clean": 1500,
+        "flags": 6,
+        "corrupt": 1492,
+        "hits": 1200,
+        "extra": 19,
+        "only": 1194
+      },
+      "formal": {
+        "clean": 1500,
+        "flags": 18,
+        "corrupt": 1500,
+        "hits": 1331,
+        "extra": 21,
+        "only": 1320
+      }
+    },
+    "spoken": {
+      "daily": {
+        "clean": 1500,
+        "flags": 2,
+        "corrupt": 1492,
+        "hits": 1215,
+        "extra": 17,
+        "only": 1210
+      },
+      "formal": {
+        "clean": 1500,
+        "flags": 15,
+        "corrupt": 1500,
+        "hits": 1311,
+        "extra": 20,
+        "only": 1300
+      }
+    },
+    "balanced": {
+      "daily": {
+        "clean": 1500,
+        "flags": 2,
+        "corrupt": 1492,
+        "hits": 1403,
+        "extra": 10,
+        "only": 1396,
+        "rate": 0.9403485254691689,
+        "wilson95": [
+          0.9271620629444508,
+          0.9512731938367486
+        ]
+      },
+      "formal": {
+        "clean": 1500,
+        "flags": 16,
+        "corrupt": 1500,
+        "hits": 1420,
+        "extra": 21,
+        "only": 1409,
+        "rate": 0.9466666666666667,
+        "wilson95": [
+          0.9341117496415011,
+          0.9569395419306963
+        ]
+      }
+    }
+  },
+  "legacy": {
+    "general": {
+      "tatoeba": {
+        "clean": 750,
+        "flags": 2,
+        "corrupt": 738,
+        "hits": 606,
+        "extra": 9,
+        "only": 605
+      },
+      "crosswoz": {
+        "clean": 750,
+        "flags": 4,
+        "corrupt": 747,
+        "hits": 575,
+        "extra": 7,
+        "only": 572
+      },
+      "globalvoices": {
+        "clean": 750,
+        "flags": 4,
+        "corrupt": 746,
+        "hits": 663,
+        "extra": 13,
+        "only": 658
+      },
+      "wikipedia": {
+        "clean": 750,
+        "flags": 5,
+        "corrupt": 750,
+        "hits": 644,
+        "extra": 10,
+        "only": 640
+      }
+    },
+    "spoken": {
+      "tatoeba": {
+        "clean": 750,
+        "flags": 3,
+        "corrupt": 738,
+        "hits": 618,
+        "extra": 9,
+        "only": 616
+      },
+      "crosswoz": {
+        "clean": 750,
+        "flags": 0,
+        "corrupt": 747,
+        "hits": 631,
+        "extra": 5,
+        "only": 630
+      },
+      "globalvoices": {
+        "clean": 750,
+        "flags": 4,
+        "corrupt": 746,
+        "hits": 661,
+        "extra": 11,
+        "only": 656
+      },
+      "wikipedia": {
+        "clean": 750,
+        "flags": 3,
+        "corrupt": 750,
+        "hits": 637,
+        "extra": 8,
+        "only": 634
+      }
+    },
+    "balanced": {
+      "tatoeba": {
+        "clean": 750,
+        "flags": 1,
+        "corrupt": 738,
+        "hits": 704,
+        "extra": 5,
+        "only": 701,
+        "rate": 0.9539295392953929,
+        "wilson95": [
+          0.9363109874807568,
+          0.9668467755780956
+        ]
+      },
+      "crosswoz": {
+        "clean": 750,
+        "flags": 1,
+        "corrupt": 747,
+        "hits": 691,
+        "extra": 6,
+        "only": 689,
+        "rate": 0.9250334672021419,
+        "wilson95": [
+          0.903897468725698,
+          0.9418201899655626
+        ]
+      },
+      "globalvoices": {
+        "clean": 750,
+        "flags": 4,
+        "corrupt": 746,
+        "hits": 719,
+        "extra": 8,
+        "only": 715,
+        "rate": 0.9638069705093834,
+        "wilson95": [
+          0.9478528698171466,
+          0.9750087052141667
+        ]
+      },
+      "wikipedia": {
+        "clean": 750,
+        "flags": 3,
+        "corrupt": 750,
+        "hits": 693,
+        "extra": 11,
+        "only": 689,
+        "rate": 0.924,
+        "wilson95": [
+          0.9027990002823341,
+          0.9408795656126764
+        ]
+      }
+    }
+  }
+}

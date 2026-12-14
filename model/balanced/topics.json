@@ -1,0 +1,50 @@
+{
+  "daily": {
+    "clean": 1500,
+    "flags": 2,
+    "corrupt": 1492,
+    "hits": 1403,
+    "extra": 10,
+    "only": 1396
+  },
+  "law": {
+    "clean": 300,
+    "flags": 1,
+    "corrupt": 300,
+    "hits": 287,
+    "extra": 4,
+    "only": 287
+  },
+  "science": {
+    "clean": 300,
+    "flags": 3,
+    "corrupt": 300,
+    "hits": 283,
+    "extra": 3,
+    "only": 281
+  },
+  "technology": {
+    "clean": 300,
+    "flags": 5,
+    "corrupt": 300,
+    "hits": 279,
+    "extra": 7,
+    "only": 275
+  },
+  "finance": {
+    "clean": 300,
+    "flags": 3,
+    "corrupt": 300,
+    "hits": 289,
+    "extra": 3,
+    "only": 288
+  },
+  "medicine": {
+    "clean": 300,
+    "flags": 4,
+    "corrupt": 300,
+    "hits": 282,
+    "extra": 4,
+    "only": 278
+  }
+}
