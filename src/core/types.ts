@@ -9,6 +9,7 @@ export interface AnalysisOptions {
   spacing: boolean;
   homophoneModel?: boolean;
   zhuyinModel?: boolean;
+  englishModel?: boolean;
 }
 
 export interface TextRange {

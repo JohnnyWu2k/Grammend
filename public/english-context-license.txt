@@ -1,0 +1,85 @@
+Grammend multisource correction weights
+
+Source and attribution files referenced under model/ are archived at
+https://github.com/JohnnyWu2k/Grammar-Fixer/tree/b4d4a3d95c1ad643e6c8ea70919d5e5d82ceedcd/model
+
+The original contributors retain their rights in source text. The source index
+in english-context-articles.txt.gz uses the following prefixes.
+
+wikipedia: The numeric page ID identifies the article and author history at
+https://en.wikipedia.org/?curid=ID . The pinned Wikimedia snapshot is
+described as CC BY-SA 3.0 and GFDL. See the snapshot and shard hashes in model/fresh.
+
+tatoeba: Sentence ID followed by contributor username. See
+https://tatoeba.org/en/sentences/show/ID and https://tatoeba.org/en/terms_of_use .
+The sentence collection is available under CC BY 2.0 FR, with some sentences
+also available under CC0.
+
+globalvoices: English article document identifier from the OPUS GlobalVoices
+2018Q4 en-zht alignment. See the article and byline on https://globalvoices.org/
+and https://globalvoices.org/about/republish/ for attribution and source terms.
+Corpus citation: J. Tiedemann, Parallel Data, Tools and Interfaces in OPUS, LREC 2012.
+
+mdn: MDN Contributors. The locale/page path identifies the source and its
+history in https://github.com/mdn/content/tree/be35405059b9fb289689a9c168e0833fb76faa29/files .
+MDN prose is licensed under CC BY-SA 2.5.
+
+The experiment deduplicated text, converted Mandarin to Taiwan traditional
+characters, counted text sequences and generated synthetic correction cases.
+Derived tables are shared under CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+See the dictionary notices bundled with the project for lexical resources.
+
+Taiwan public-sector contributions, retrieved 2026-12-12
+The prefix data.gov.tw:ID:HASH gives the dataset ID and a BLAKE2b-128
+fingerprint of the normalized source body. The following agencies provided
+the texts. The experiment removed markup and duplicate sentences and used
+the remaining training split to update model weights. Changes are by the
+Grammend project. The agencies do not endorse this project.
+Government Open Data License v1.0 https://data.gov.tw/license
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+行政院 — 行政院英文網站新聞稿 — 政府資料開放授權條款-第1版
+https://data.gov.tw/dataset/9500
+行政院 — 行政院消費者保護會-消費者保護新聞稿(英文版) — 政府資料開放授權條款-第1版
+https://data.gov.tw/dataset/48485
+數位發展部 — 數位發展部新聞發布（英文） — 公眾領域貢獻宣告(CC0)
+https://data.gov.tw/dataset/172812
+外交部 — 外交部全球資訊網-英文版-新聞稿(Press Releases) — 政府資料開放授權條款-第1版
+https://data.gov.tw/dataset/32221
+
+Exam edition
+Selected English question stems, 109–114, from the College Entrance Examination
+Center and the Research Center for Psychological and Educational Testing, NTNU.
+https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634
+https://cap.rcpet.edu.tw/examination.html
+Taiwan Copyright Act, article 9, paragraph 1, item 5
+https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9
+No rights are claimed in third-party passages or illustrations.
+
+Public domain literary works obtained via Project Gutenberg. The training
+process removed distribution notices and selected sentences for inflection
+ranking. The original texts are not bundled. Authors and book links follow.
+Lewis Carroll — Alice's Adventures in Wonderland — https://www.gutenberg.org/cache/epub/11/pg11.txt
+Jane Austen — Pride and Prejudice — https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+Charles Dickens — Great Expectations — https://www.gutenberg.org/cache/epub/1400/pg1400.txt
+Arthur Conan Doyle — The Adventures of Sherlock Holmes — https://www.gutenberg.org/cache/epub/1661/pg1661.txt
+Oscar Wilde — The Picture of Dorian Gray — https://www.gutenberg.org/cache/epub/174/pg174.txt
+Herman Melville — Moby Dick; Or, The Whale — https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+Bram Stoker — Dracula — https://www.gutenberg.org/cache/epub/345/pg345.txt
+H. G. Wells — The Time Machine — https://www.gutenberg.org/cache/epub/35/pg35.txt
+Mark Twain — Adventures of Huckleberry Finn — https://www.gutenberg.org/cache/epub/76/pg76.txt
+Mary Wollstonecraft Shelley — Frankenstein; or, The modern Prometheus — https://www.gutenberg.org/cache/epub/84/pg84.txt
+
+England national curriculum assessments, Standards and Testing Agency.
+Selected English grammar questions, spelling dictation and mathematics
+reasoning prompts from Key Stages 1 and 2, 2024–2025. © Crown copyright.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Sources and SHA-256 digests are listed in model/uk/sources.json.
+The 2026 materials were reserved for evaluation. Logos, illustrations and
+reading passages are excluded.
+
+USCIS civics test (2025), U.S. federal English questions via USAHello.
+2008 questions via Smithsonian Preparing for the Oath were used for evaluation.
+No translations, multimedia, feedback or study guides are bundled.
+See model/us for source links and hashes.

@@ -459,6 +459,11 @@ export function mountApp(): void {
     options.zhuyinModel = zhuyinModelControl.checked;
     refresh(0);
   });
+  const englishModelControl = required<HTMLInputElement>("#english-model");
+  englishModelControl.addEventListener("change", () => {
+    options.englishModel = englishModelControl.checked;
+    refresh(0);
+  });
   recheck.addEventListener("click", () => {
     if (localAnalysisPaused) return;
     state.resetIgnored();

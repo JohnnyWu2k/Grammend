@@ -1,3 +1,4 @@
+import { readEnglishModel } from "./english-context";
 import { analyze } from "./analyze";
 import { mayNeedZhuyinDictionary } from "./keyboard-recovery";
 import { protectedRanges } from "./protected";
@@ -33,6 +34,8 @@ async function fetchModel(url: URL) {
   return response.arrayBuffer();
 }
 
+const loadEnglishModel = cachedModel(async () =>
+  readEnglishModel(await fetchModel(new URL("../data/english-context.bin", import.meta.url))));
 const loadWikiModel = cachedModel(async () =>
   readWikiModel(await fetchModel(new URL("../data/wiki-context.bin", import.meta.url))));
 const loadZhuyinModel = cachedModel(async () => {
@@ -50,6 +53,8 @@ export async function analyzeInBrowser(text: string, options: AnalysisOptions): 
   const needsContext = options.homophoneModel && options.mode !== "english" && /[一-鿿]{3}/.test(text);
   const wiki = needsContext ? loadWikiModel() : undefined;
   const zhuyin = options.zhuyinModel && needsZhuyin ? loadZhuyinModel() : undefined;
+  const english = options.englishModel && options.mode !== "zhuyin"
+    && /[A-Za-z]{2}/.test(text) ? loadEnglishModel() : undefined;
   if (needsZhuyin && Date.now() >= retryAfter) {
     // A versioned static asset; no user text is included in the request.
     load ??= fetch(new URL("../data/mcbopomofo.generated.txt", import.meta.url), {
@@ -70,6 +75,6 @@ export async function analyzeInBrowser(text: string, options: AnalysisOptions): 
     });
     await load;
   }
-  const [context, keyboard] = await Promise.all([wiki, zhuyin]);
-  return analyze(text, options, { homophones: context?.suggest, zhuyin: keyboard });
+  const [context, keyboard, englishContext] = await Promise.all([wiki, zhuyin, english]);
+  return analyze(text, options, { homophones: context?.suggest, zhuyin: keyboard, english: englishContext });
 }
