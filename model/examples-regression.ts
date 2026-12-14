@@ -50,7 +50,8 @@ for (;;) {
   if (kind === "zhuyin") expected = expected.replace(/(?<=，)[^。]+/, keyWord);
   expected = expected.replace(/[A-Za-z]+/g, word => MISSPELLINGS[word] ?? word)
     .replace(/\bi has\b/g,"I have").replaceAll("以經","已經").replaceAll("因該","應該");
-  const edits = analyze(text,{ mode,spacing:false,homophoneModel:true }, model.suggest, keyboardModel, englishModel).suggestions;
+  const edits = analyze(text,{ mode,spacing:false,homophoneModel:true, zhuyinModel:true, englishModel:true },
+    { homophones: model.suggest, zhuyin: keyboardModel, english: englishModel }).suggestions;
   const actual = applyEdits(text, edits.map(s => {
     const intended = readings.get(s.original.replaceAll(" ", ""));
     return {...s,replacement: intended && s.replacements.includes(intended) ? intended : s.replacements[0]!};

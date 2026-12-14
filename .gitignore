@@ -41,6 +41,6 @@ credentials/
 .DS_Store
 Thumbs.db
 
-# Downloaded source snapshots and local training outputs
+# Local training downloads and Python caches
 /model/.corpus/
-__pycache__/
+/model/**/__pycache__/

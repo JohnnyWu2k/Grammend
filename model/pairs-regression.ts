@@ -1,3 +1,4 @@
+import { contextSuggestions } from "../src/core/context-model";
 import { analyze } from "../src/core/analyze";
 import { CHINESE_FIXED_TYPOS, CHINESE_TYPOS } from "../src/data/chinese";
 import { MISSPELLINGS } from "../src/data/english";
@@ -7,7 +8,7 @@ for (const [group, rows] of [["fixed",CHINESE_FIXED_TYPOS],["phrases",CHINESE_TY
   const misses = [], alarms = [];
   for (const [a,b] of rows) {
     function suggestions(s: string) {
-      return analyze(s,{mode:group === "spelling" ? "english" : "auto", spacing:false,homophoneModel:true}).suggestions;
+      return analyze(s,{mode:group === "spelling" ? "english" : "auto", spacing:false,homophoneModel:true}, { homophones: contextSuggestions }).suggestions;
     }
     const edits = suggestions(a);
     if (applyEdits(a,edits.map(d=>({...d,replacement:d.replacements[0]!}))) !== b) misses.push([a,b]);

@@ -38,8 +38,8 @@ function meter() {
 }
 
 for (const [variant, activeModel] of variants) {
-  const evaluate = (text: string) => analyze(text, { mode: "english", spacing: false },
-    undefined, undefined, activeModel).suggestions;
+  const evaluate = (text: string) => analyze(text, { mode: "english", spacing: false, englishModel: !!activeModel },
+    { english: activeModel }).suggestions;
   const byKind: Record<string, ReturnType<typeof meter>> = {};
   const falseAlarms: string[] = [];
   const detail: Array<[string, string | undefined, boolean]> = [];

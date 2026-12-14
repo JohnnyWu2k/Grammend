@@ -1,3 +1,4 @@
+import { contextSuggestions } from "../src/core/context-model";
 // Score final analyzer suggestions, including multi-character baseline replacements.
 import { analyze } from "../src/core/analyze";
 const lines = async (name: string) =>
@@ -8,7 +9,7 @@ const pairs = (await lines("test.txt")).map(row => {
 });
 const controls = [...pairs.map(pair => pair.correct), ...await lines("controls.txt")];
 for (const homophoneModel of [false, true]) {
-  const edits = (text: string) => analyze(text, { mode: "auto", spacing: false, homophoneModel })
+  const edits = (text: string) => analyze(text, { mode: "auto", spacing: false, homophoneModel }, { homophones: contextSuggestions })
     .suggestions.filter(s => s.category === "chinese");
   const hits = pairs.filter(({ correct, wrong }) => edits(wrong).some(s =>
     wrong.slice(0, s.start) + s.replacements[0] + wrong.slice(s.end) === correct)).length;

@@ -214,7 +214,9 @@ export function recoverKeyboard(
     const candidates = decodeRankedZhuyin(reading.raw, context, model)
       .filter(candidate => suitable(candidate, reading.raw, mode) && (!allow || allow(candidate))
         && (mode !== "auto" || bestBaseline.score - candidate.score <= 3.6));
-    return asSuggestion({ ...reading, candidates: candidates.length ? candidates : reading.candidates });
+    return candidates.length
+      ? { ...asSuggestion({ ...reading, candidates }), reviewOnly: true }
+      : asSuggestion(reading);
   }
   for (const match of text.matchAll(/[ㄅ-ㄩˉˊˇˋ˙]+(?:[ \t　]+[ㄅ-ㄩˉˊˇˋ˙]+)*/gu)) {
     const start = match.index;

@@ -26,6 +26,8 @@ test("the combined model requires review, respects protected spans and keeps cle
     expect(fixes[0]).toMatchObject({start:text.lastIndexOf(from),replacements:[to],reviewOnly:true});
     const pos=text.lastIndexOf(from);
     expect([...suggest(text.slice(0,pos)+to+text.slice(pos+1))]).toEqual([]);
-    expect(analyze("`"+text+"`",{mode:"auto",spacing:false,homophoneModel:true},suggest).suggestions).toEqual([]);
+    expect(analyze(text,{mode:"auto",spacing:false,homophoneModel:true},{homophones:suggest}).suggestions)
+      .toMatchObject([{original:from,replacements:[to],reviewOnly:true}]);
+    expect(analyze("`"+text+"`",{mode:"auto",spacing:false,homophoneModel:true},{homophones:suggest}).suggestions).toEqual([]);
   }
 });

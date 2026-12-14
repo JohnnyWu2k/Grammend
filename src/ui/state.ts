@@ -13,6 +13,7 @@ interface Snapshot {
   text: string;
   selection: EditorSelection;
   ignored: Ignored[];
+  review?: Suggestion[];
 }
 
 const HISTORY_LIMIT = 50;
@@ -52,6 +53,8 @@ function mapOffset(offset: number, edits: readonly Edit[], bias: "start" | "end"
 export class EditorState {
   text: string;
   version = 0;
+  // An empty review still pauses local analysis until the next text edit.
+  review?: Suggestion[];
   private nextVersion = 0;
   private ignored: Ignored[] = [];
   private history: Snapshot[] = [];
@@ -68,7 +71,7 @@ export class EditorState {
   get canRedo(): boolean { return this.future.length > 0; }
 
   private snapshot(selection: EditorSelection): Snapshot {
-    return { version: this.version, text: this.text, selection: { ...selection }, ignored: [...this.ignored] };
+    return { version: this.version, text: this.text, review: this.review, selection: { ...selection }, ignored: [...this.ignored] };
   }
 
   private record(selection: EditorSelection, merge = false): void {
@@ -95,6 +98,7 @@ export class EditorState {
     this.record(selection, merge);
     if (this.ignored.length) this.moveIgnored([getChange(this.text, text)]);
     this.text = text;
+    this.review = undefined;
     return true;
   }
 
@@ -122,6 +126,23 @@ export class EditorState {
     this.moveIgnored(edits);
     this.text = next;
     const sorted = [...edits].sort((a, b) => a.start - b.start || a.end - b.end);
+    if (this.review) {
+      // Reviews are ordered, non-overlapping diffs. Preserve unconfirmed items
+      // (including those beyond the visible page) at their new text offsets.
+      let shift = 0;
+      let index = 0;
+      const remaining: Suggestion[] = [];
+      for (const item of this.review) {
+        const edit = sorted[index];
+        if (edit && item.start === edit.start && item.end === edit.end) {
+          shift += edit.replacement.length - edit.original.length;
+          index++;
+        } else {
+          remaining.push(shift ? { ...item, start: item.start + shift, end: item.end + shift } : item);
+        }
+      }
+      this.review = remaining;
+    }
     return {
       start: mapOffset(selection.start, sorted, selection.start === selection.end ? "end" : "start"),
       end: mapOffset(selection.end, sorted, "end"),
@@ -132,6 +153,7 @@ export class EditorState {
   private restore(snapshot: Snapshot): EditorSelection {
     this.version = snapshot.version;
     this.text = snapshot.text;
+    this.review = snapshot.review;
     this.ignored = snapshot.ignored;
     return snapshot.selection;
   }

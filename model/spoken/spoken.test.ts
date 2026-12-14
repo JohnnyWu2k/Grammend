@@ -14,7 +14,9 @@ test("conversational suggestions require confirmation and respect protected span
     expect(result).toHaveLength(1);
     expect(result[0]).toMatchObject({start:s.indexOf(from),replacements:[to],reviewOnly:true});
     expect([...suggest(s.replace(from,to))]).toEqual([]);
-    expect(analyze("`"+s+"`",{mode:"auto",spacing:false,homophoneModel:true},suggest).suggestions).toEqual([]);
+    expect(analyze(s,{mode:"auto",spacing:false,homophoneModel:true},{homophones:suggest}).suggestions)
+      .toMatchObject([{original:from,replacements:[to],reviewOnly:true}]);
+    expect(analyze("`"+s+"`",{mode:"auto",spacing:false,homophoneModel:true},{homophones:suggest}).suggestions).toEqual([]);
   }
 });
 test("both conversational domains gain recoveries without more extra suggestions on corrupted sentences",()=>{

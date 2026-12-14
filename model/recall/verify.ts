@@ -35,7 +35,7 @@ console.log(JSON.stringify(baseline));
 for(const [name,run] of [["linear",linear],["trees",m.suggest]] as const){
   let first=0, any=0, errors=0, flagged=0, correctOnly=0, clean=0;
   for (const [s,t] of JSON.parse(input)) {
-    const edits=analyze(s,options,run).suggestions;
+    const edits=analyze(s, options, { homophones: run }).suggestions;
     if (s===t) {
       clean++;
       flagged+=Number(edits.length>0);

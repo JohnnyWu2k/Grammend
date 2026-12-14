@@ -1,3 +1,4 @@
+import { contextSuggestions } from "../src/core/context-model";
 import { analyze } from "../src/core/analyze";
 import { homophoneSuggestions } from "../src/core/homophone";
 import { isProtected, overlaps, protectedRanges } from "../src/core/protected";
@@ -9,7 +10,7 @@ for (const version of ["rules", "v1", "v2"]) {
   const missed = [], alarms = [];
   for (const row of rows) {
     const [input, target = input] = row.split("\t") as [string, string?];
-    const drafts = analyze(input, { mode: "auto", spacing: false, homophoneModel: version === "v2" }).suggestions;
+    const drafts = analyze(input, { mode: "auto", spacing: false, homophoneModel: version === "v2" }, { homophones: contextSuggestions }).suggestions;
     if (version === "v1") for (const draft of homophoneSuggestions(input)) {
       if (!isProtected(draft, protectedRanges(input)) && !drafts.some(s => overlaps(s, draft)))
         drafts.push({ ...draft, original: input.slice(draft.start, draft.end), id: "" });

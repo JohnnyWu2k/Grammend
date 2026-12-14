@@ -30,7 +30,7 @@ for (const [group,prefix] of Object.entries(groups)) {
   }
   let hits = 0, errors = 0, clean = 0, flagged = 0;
   for (const [input,target] of JSON.parse(pairs)) {
-    const edits = analyze(input,{mode:"auto",spacing:false,homophoneModel:true},model.suggest).suggestions;
+    const edits = analyze(input,{mode:"auto",spacing:false,homophoneModel:true}, { homophones: model.suggest }).suggestions;
     if (input === target) {
       clean++;
       if (edits.length) flagged++;

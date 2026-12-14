@@ -9,7 +9,7 @@ const wiki = readWikiModel(await Bun.file(new URL("wiki-context.bin", assets)).a
 const fourgrams = await Bun.file(new URL("zhuyin-fourgrams.bin", assets)).arrayBuffer();
 const model = withZhuyinFourgrams(wiki, fourgrams);
 installZhuyinDictionary(await Bun.file(new URL("mcbopomofo.generated.txt", assets)).text());
-const options = { mode: "auto", spacing: false } as const;
+const options = { mode: "auto", spacing: false, zhuyinModel: true } as const;
 
 test("loads the quantized four-character counts and rejects a truncated asset", () => {
   const codes = [..."中華人民"].map(character => character.charCodeAt(0)) as [number, number, number, number];
@@ -21,7 +21,7 @@ test("recognizes a full tone-marked keyboard span using nearby Han and trained s
   const text = "🚲安裝y94 e9 ru上。";
   const legacy = analyze(text, options).suggestions.find(item => item.category === "zhuyin");
   expect(legacy?.original).toBe("y94 e9");
-  const recovered = analyze(text, options, undefined, model).suggestions.find(item => item.category === "zhuyin");
+  const recovered = analyze(text, options, { zhuyin: model }).suggestions.find(item => item.category === "zhuyin");
   expect(recovered).toMatchObject({ start: 4, end: 13, original: "y94 e9 ru", reviewOnly: true });
   expect(recovered?.replacements[0]).toBe("在該機");
 });
@@ -37,7 +37,7 @@ test("trained ranking keeps explicit tones and excludes protected or English inp
     "這批是M4 Pro，外箱的編號是XR-2026。",
     "填寫ID 503和序號u2a7，下一步請繼續。",
     "The address is https://example.com/su3cl3.",
-  ]) expect(analyze(input, options, undefined, model).suggestions.map(item => item.category)).not.toContain("zhuyin");
-  expect(analyze("su3cl3", { mode: "english", spacing: false }, undefined, model)
+  ]) expect(analyze(input, options, { zhuyin: model }).suggestions.map(item => item.category)).not.toContain("zhuyin");
+  expect(analyze("su3cl3", { mode: "english", spacing: false, zhuyinModel: true }, { zhuyin: model })
     .suggestions.map(item => item.category)).not.toContain("zhuyin");
 });

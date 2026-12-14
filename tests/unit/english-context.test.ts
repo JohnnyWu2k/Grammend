@@ -4,12 +4,13 @@ import { readEnglishModel } from "../../src/core/english-context";
 
 const bytes = await Bun.file(new URL("../../src/data/english-context.bin", import.meta.url)).arrayBuffer();
 const model = readEnglishModel(bytes);
-const options = { mode: "english", spacing: false } as const;
+const options = { mode: "english", spacing: false, englishModel: true } as const;
 
 test("the shared model improves spelling rank and suggests a missing past participle", () => {
   const text = "The course is primariy for new students. The company had open a branch in London.";
+  expect(analyze(text, { ...options, englishModel: false }, { english: model })).toEqual(analyze(text, options));
   expect(analyze(text, options).suggestions).toMatchObject([{ original: "primariy", replacements: ["primary", "primarily"] }]);
-  expect(analyze(text, options, undefined, undefined, model).suggestions).toMatchObject([
+  expect(analyze(text, options, { english: model }).suggestions).toMatchObject([
     { original: "primariy", replacements: ["primarily", "primary"], reviewOnly: true },
     { original: "open", replacements: ["opened"], category: "grammar", confidence: "medium", reviewOnly: true },
   ]);
@@ -21,9 +22,8 @@ test("learned English respects protected text, possessive have, and explicit lan
     "The company had opened a branch in London.",
     "If I were lucky, I would be done before noon.",
     "The children hope to be invited to the event.",
-  ]) expect(analyze(text, options, undefined, undefined, model).suggestions).toEqual([]);
-  expect(analyze("The company had open a branch in London.", { mode: "zhuyin", spacing: false },
-    undefined, undefined, model).suggestions.filter(item => item.category === "grammar")).toEqual([]);
+  ]) expect(analyze(text, options, { english: model }).suggestions).toEqual([]);
+  expect(analyze("The company had open a branch in London.", { ...options, mode: "zhuyin" }, { english: model }).suggestions.filter(item => item.category === "grammar")).toEqual([]);
   expect(() => readEnglishModel(bytes.slice(0, bytes.byteLength - 1))).toThrow("Invalid English model length");
 });
 

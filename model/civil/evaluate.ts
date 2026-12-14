@@ -23,7 +23,7 @@ for (const [name, path] of Object.entries(sets)) {
   }
   let hits=0, errors=0, clean=0, flagged=0, extra=0, first=0;
   for (const [input, target] of JSON.parse(text)) {
-    const suggestions = analyze(input,{mode:"auto",spacing:false,homophoneModel:true},model.suggest).suggestions;
+    const suggestions = analyze(input,{mode:"auto",spacing:false,homophoneModel:true}, { homophones: model.suggest }).suggestions;
     if (input === target) {
       clean++;
       if (suggestions.length) flagged++;

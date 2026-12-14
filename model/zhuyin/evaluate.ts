@@ -46,7 +46,7 @@ for (const learned of process.argv.includes("--learned-only") ? [true] : [false,
   for (const row of rows) {
     const [, before, keys, after, target, style] = JSON.parse(row) as [string, string, string, string, string, string];
     const text = before + keys + after;
-    const suggestions = analyze(text, { mode: "auto", spacing: false }, undefined, learned ? model : undefined)
+    const suggestions = analyze(text, { mode: "auto", spacing: false, zhuyinModel: learned }, { zhuyin: model })
       .suggestions.filter(item => item.category === "zhuyin");
     const exact = suggestions.find(item => item.start === before.length && item.end === before.length + keys.length);
     const replacements = exact?.replacements;
@@ -100,8 +100,7 @@ for (const learned of process.argv.includes("--learned-only") ? [true] : [false,
     "保留原始叫作q3g4x的變數名稱。",
   ];
   const negatives = split === "dev" ? devNegatives : testNegatives;
-  const falseEnglish = negatives.flatMap(input => analyze(input, { mode: "auto", spacing: false }, undefined,
-    learned ? model : undefined).suggestions.some(item => item.category === "zhuyin") ? [input] : []);
+  const falseEnglish = negatives.flatMap(input => analyze(input, { mode: "auto", spacing: false, zhuyinModel: learned }, { zhuyin: model }).suggestions.some(item => item.category === "zhuyin") ? [input] : []);
   const wrongTopOne = counts.detected - counts.exactFirst;
   const missingExactSpan = counts.total - counts.detected;
   console.log(JSON.stringify({ split: handwritten ? "handwritten" : split, learned, counts, byStyle, decoder,

@@ -1,4 +1,7 @@
-Grammend experimental multisource correction weights
+Grammend multisource correction weights
+
+Source and attribution files referenced under model/ are archived at
+https://github.com/JohnnyWu2k/Grammar-Fixer/tree/b4d4a3d95c1ad643e6c8ea70919d5e5d82ceedcd/model
 
 The original contributors retain their rights in source text. The source index
 in wiki-context-articles.txt.gz uses the following prefixes.

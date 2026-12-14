@@ -20,6 +20,6 @@ export function* suggest(text:string) {
 }
 if (import.meta.main) {
   for (const text of process.argv.slice(2)) {
-    console.log(JSON.stringify(analyze(text,{mode:"auto",spacing:false,homophoneModel:true},suggest).suggestions));
+    console.log(JSON.stringify(analyze(text,{mode:"auto",spacing:false,homophoneModel:true},{homophones:suggest}).suggestions));
   }
 }

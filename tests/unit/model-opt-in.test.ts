@@ -11,7 +11,7 @@ test("model assets load only after opt-in; unavailable assets keep rule-based re
       ? new Response(dictionary) : new Response(null, { status: 503 });
   }, { preconnect: globalThis.fetch.preconnect });
   const fetch = spyOn(globalThis, "fetch").mockImplementation(mockFetch);
-  const text = "🚲安裝y94 e9 ru上。 The company had open a branch in London.";
+  const text = "🚲安裝y94 e9 ru上。所有紀錄都畢須存放在圖書館內。 The company had open a branch in London.";
   const options = { mode: "auto", spacing: false } as const;
   try {
     const baseline = await analyzeInBrowser(text, options);
@@ -21,7 +21,9 @@ test("model assets load only after opt-in; unavailable assets keep rule-based re
     const result = await analyzeInBrowser(text, {
       ...options, homophoneModel: true, zhuyinModel: true, englishModel: true,
     });
-    expect(result).toEqual(baseline);
+    expect(result).toEqual({ ...baseline, unavailableModels: ["homophone", "zhuyin", "english"] });
+    const retry = await analyzeInBrowser(text, { ...options, englishModel: true });
+    expect(retry.unavailableModels).toEqual(["english"]);
     expect(requests.map(url => url.pathname.split("/").at(-1)).sort()).toEqual([
       "english-context.bin", "mcbopomofo.generated.txt", "wiki-context.bin", "zhuyin-fourgrams.bin",
     ]);

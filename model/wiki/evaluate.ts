@@ -1,3 +1,4 @@
+import { contextSuggestions } from "../../src/core/context-model";
 import { analyze } from "../../src/core/analyze";
 import { applyEdits } from "../../src/core/edits";
 import { readWikiModel } from "../../src/core/wiki-context";
@@ -11,9 +12,9 @@ const model = readWikiModel(weights);
 const base = { mode: "auto", spacing: false } as const;
 const variants = {
   rules: (text: string) => analyze(text, base),
-  v2: (text: string) => analyze(text, { ...base, homophoneModel: true }),
-  wiki: (text: string) => analyze(text, { ...base, homophoneModel: true }, previous.suggest),
-  trained: (text: string) => analyze(text, { ...base, homophoneModel: true }, model.suggest),
+  v2: (text: string) => analyze(text, { ...base, homophoneModel: true }, { homophones: contextSuggestions }),
+  wiki: (text: string) => analyze(text, { ...base, homophoneModel: true }, { homophones: previous.suggest }),
+  trained: (text: string) => analyze(text, { ...base, homophoneModel: true }, { homophones: model.suggest }),
 };
 
 function evaluate(rows: Array<readonly [string, string]>, name: string) {
