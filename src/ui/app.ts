@@ -1,3 +1,4 @@
+import { mountDownloads } from "./model-downloads";
 import { t, onLocaleChange, suggestionMessage } from "./locale";
 import { geminiPreferences, makeCorrection, manualFeedback, type Correction, withCorrectionMemory } from "../core/correction-memory";
 import { geminiSuggestions, restoreZhuyinKeys } from "../core/gemini-edits";
@@ -50,7 +51,7 @@ export function mountApp(): void {
     renderSuggestions();
   });
   const state = new EditorState(fit(source.value));
-  const analyzer = new AnalyzerClient();
+  let analyzer = new AnalyzerClient();
   const nextExample = createExampleGenerator();
   const formatCount = new Intl.NumberFormat("en-US");
   const characterLimit = formatCount.format(MAX_TEXT_LENGTH);
@@ -474,15 +475,16 @@ export function mountApp(): void {
     refresh(0);
   });
   undo.addEventListener("click", () => restore("undo"));
-  for (const model of ["homophone", "zhuyin", "english"] as const) {
-    const control = required<HTMLInputElement>(`#${model}-model`);
-    control.addEventListener("change", () => {
-      options[`${model}Model`] = control.checked;
-      unavailable = unavailable.filter(item => item !== model);
-      renderModelStatus();
-      if (state.review === undefined) refresh(0);
-    });
-  }
+  mountDownloads((model, enabled) => {
+    options[`${model}Model`] = enabled;
+    if (!enabled) {
+      analyzer.dispose();
+      analyzer = new AnalyzerClient();
+    }
+    unavailable = unavailable.filter(item => item !== model);
+    renderModelStatus();
+    if (state.review === undefined) refresh(0);
+  });
   recheck.addEventListener("click", () => {
     if (state.review !== undefined) return;
     state.resetIgnored();

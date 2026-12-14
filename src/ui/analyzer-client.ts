@@ -9,6 +9,7 @@ interface Pending {
 
 export class AnalyzerClient {
   private worker?: Worker;
+  private disposed = false;
   private unavailable = false;
   private sequence = 0;
   private pending = new Map<number, Pending>();
@@ -39,6 +40,7 @@ export class AnalyzerClient {
         this.worker?.postMessage(request);
       });
     } catch {
+      if (this.disposed) throw new Error("Analyzer disposed");
       this.unavailable = true;
       this.worker?.terminate();
       this.worker = undefined;
@@ -54,6 +56,7 @@ export class AnalyzerClient {
   }
 
   dispose(): void {
+    this.disposed = true;
     this.worker?.terminate();
     this.worker = undefined;
     for (const request of this.pending.values()) request.reject();

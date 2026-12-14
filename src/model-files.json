@@ -1,0 +1,57 @@
+{
+  "zh.onnx": {
+    "source": "https://huggingface.co/Xenova/bert-base-chinese/resolve/18b8e1c8e40928dbaa1f7e7f49a4c64c94f6785b/onnx/model_quantized.onnx?download=true",
+    "size": 103596410,
+    "sha": "918f5023c235d9667f543c81fe00f6a324c5c41b8c5e335db2ce7ed6e249b739"
+  },
+  "zh.txt": {
+    "source": "https://huggingface.co/Xenova/bert-base-chinese/resolve/18b8e1c8e40928dbaa1f7e7f49a4c64c94f6785b/vocab.txt?download=true",
+    "size": 109540,
+    "sha": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+  },
+  "en.onnx": {
+    "source": "https://huggingface.co/Xenova/bert-base-uncased/resolve/ab680a327acc2d9c3bd279ffb1cd43454181f743/onnx/model_quantized.onnx?download=true",
+    "size": 110848579,
+    "sha": "f2c1ce78f723dfa260bf743c56596ddd5097e45081cdffa24820aab900855ed0"
+  },
+  "en.txt": {
+    "source": "https://huggingface.co/Xenova/bert-base-uncased/resolve/ab680a327acc2d9c3bd279ffb1cd43454181f743/vocab.txt?download=true",
+    "size": 231508,
+    "sha": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "ort-wasm-simd-threaded.wasm": {
+    "source": "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm",
+    "size": 11210254,
+    "sha": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+  },
+  "wiki-context.bin": {
+    "source": "src/data/wiki-context.bin",
+    "size": 20070675,
+    "sha": "acade1602c93904325f97652516f990ec75e3a1fb062d61b25acb00e3b3fb107"
+  },
+  "zhuyin-fourgrams.bin": {
+    "source": "src/data/zhuyin-fourgrams.bin",
+    "size": 10800008,
+    "sha": "6d54dff7ee49a7170074ca3dc8c4fec9f49ec12d1b0a7b224a4cfc8039ed35fa"
+  },
+  "english-context.bin": {
+    "source": "src/data/english-context.bin",
+    "size": 5851875,
+    "sha": "477ade3b9b30fe0f09c1b081e0e5fbb7ff223f7b2478162ffa37bdb35a3e16df"
+  },
+  "context-5m.bin": {
+    "source": "model/mandarin5m/context-5m.bin",
+    "size": 41620675,
+    "sha": "6498f104e5a2b07829aa35bd4533562d1496c15ca384a907dc09f0696d6ad55e"
+  },
+  "spoken.bin": {
+    "source": "model/spoken/spoken.bin",
+    "size": 717809,
+    "sha": "da800e9ef081d6fd81062e317bde55840468523434956b0b0e688b55f6ad3354"
+  },
+  "mcbopomofo.generated.txt": {
+    "source": "src/data/mcbopomofo.generated.txt",
+    "size": 1740303,
+    "sha": "169cd5f75e4c1c70e2493ab21447687a1fdbd24cf0edb5e6aa42ccf328b53519"
+  }
+}

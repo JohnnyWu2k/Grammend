@@ -5,8 +5,8 @@
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "dev": "vite",
-    "build": "bun run typecheck && vite build",
+    "dev": "bun run models:prepare && vite",
+    "build": "bun run models:prepare && bun run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "bun test ./tests/unit",
@@ -16,11 +16,13 @@
     "data:zhuyin": "bun scripts/build-zhuyin-dictionary.ts",
     "data:english": "bun scripts/build-english-dictionary.ts",
     "deploy:hosting": "firebase deploy --only hosting:web",
-    "deploy:rules": "firebase deploy --only firestore:rules"
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "models:prepare": "bun scripts/prepare-models.ts"
   },
   "dependencies": {
     "diff": "^9.0.0",
-    "firebase": "^13.4.0"
+    "firebase": "^13.4.0",
+    "onnxruntime-web": "1.22.0"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",

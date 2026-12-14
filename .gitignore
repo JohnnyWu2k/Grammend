@@ -44,3 +44,6 @@ Thumbs.db
 # Local training downloads and Python caches
 /model/.corpus/
 /model/**/__pycache__/
+
+# Verified, reproducible browser model downloads
+/public/ai/

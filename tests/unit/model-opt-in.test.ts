@@ -25,7 +25,7 @@ test("model assets load only after opt-in; unavailable assets keep rule-based re
     const retry = await analyzeInBrowser(text, { ...options, englishModel: true });
     expect(retry.unavailableModels).toEqual(["english"]);
     expect(requests.map(url => url.pathname.split("/").at(-1)).sort()).toEqual([
-      "english-context.bin", "mcbopomofo.generated.txt", "wiki-context.bin", "zhuyin-fourgrams.bin",
+      "mcbopomofo.generated.txt",
     ]);
     expect(requests.every(url => url.search === "" && url.hash === "")).toBe(true);
   } finally {

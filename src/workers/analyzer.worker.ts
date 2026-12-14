@@ -1,7 +1,7 @@
 import { analyzeInBrowser } from "../core/analyze-in-browser";
 import type { AnalysisRequest, AnalysisResponse } from "../core/types";
 
-// No DOM, storage, telemetry, or remote inference in the analysis worker.
+// Read downloaded models from Cache Storage. User text stays in this worker.
 const context = self as unknown as {
   onmessage: ((event: MessageEvent<AnalysisRequest>) => void) | null;
   postMessage: (response: AnalysisResponse) => void;

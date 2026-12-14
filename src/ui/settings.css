@@ -177,3 +177,24 @@
   .palette-options input { opacity: 1; inset: 6px 6px auto auto; }
   .palette-options label:has(input:checked)::after { content: none; }
 }
+
+.model-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.model-row small { font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.model-row input:disabled { opacity: .48; cursor: not-allowed; }
+.model-row button {
+  padding: 6px 10px;
+  background: var(--wash);
+  color: var(--green);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: .85rem;
+}
+.model-row progress { width: 100%; height: 8px; grid-column: 1 / -1; accent-color: var(--green); }
+.model-row span { overflow-wrap: anywhere; }
