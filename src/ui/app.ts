@@ -2,7 +2,7 @@ import { t, onLocaleChange, suggestionMessage } from "./locale";
 import { geminiPreferences, makeCorrection, manualFeedback, type Correction, withCorrectionMemory } from "../core/correction-memory";
 import { geminiSuggestions, restoreZhuyinKeys } from "../core/gemini-edits";
 import { protectedRanges } from "../core/protected";
-import { MAX_SUGGESTIONS, MAX_TEXT_LENGTH, type AnalysisOptions, type Category, type Suggestion } from "../core/types";
+import { MAX_SUGGESTIONS, MAX_TEXT_LENGTH, type AnalysisOptions, type ModelName, type Category, type Suggestion } from "../core/types";
 import { RichEditor, mountFormatting } from "./rich-editor";
 import { AnalyzerClient } from "./analyzer-client";
 import { mountCorrectionMemory } from "./correction-memory-controls";
@@ -43,6 +43,7 @@ export function mountApp(): void {
     ? text.slice(0, MAX_TEXT_LENGTH).replace(/[\uD800-\uDBFF]$/, "") : text;
   const formattedHistory = new Map<number, string>();
   mountFormatting(source, () => {
+    flushManualCorrection();
     state.format(readSelection());
     typing = undefined;
     renderEditorControls();
@@ -73,7 +74,18 @@ export function mountApp(): void {
   let saved = EMPTY_PREFERENCES;
   const selections = new Map<string, string>();
   let suggestions: Suggestion[] = [];
-  let localAnalysisPaused = false;
+  let unavailable: ModelName[] = [];
+  const modelLabels = { homophone: "繁中同音字", zhuyin: "注音鍵碼", english: "英文拼字與動詞" };
+  const modelStatus = [required("#model-status"), required("#model-settings-status")];
+
+  function renderModelStatus() {
+    const models = unavailable.map(model => t(modelLabels[model])).join(t("、"));
+    for (const status of modelStatus) {
+      status.hidden = !models;
+      status.textContent = models ? t("{models}模型載入失敗，暫用本機規則。請稍後重新檢查。", { models }) : "";
+    }
+  }
+
   let limited = false;
   let pending = false;
   let revision = 0;
@@ -84,7 +96,7 @@ export function mountApp(): void {
   let sample: { prefix: string; text: string } | undefined;
   let analysisTimer: ReturnType<typeof setTimeout> | undefined;
   let notificationTimer: ReturnType<typeof setTimeout> | undefined;
-  const accepted = new Map<number, { previous: number; records: Correction[] }>();
+  const accepted = new Map<number, Correction[]>();
   let manualBefore: string | undefined;
   let manualTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -125,7 +137,7 @@ export function mountApp(): void {
     copy.disabled = !length || composing;
     clear.disabled = !length || composing;
     undo.disabled = !state.canUndo || composing;
-    recheck.disabled = !length || composing || localAnalysisPaused;
+    recheck.disabled = !length || composing || state.review !== undefined;
   }
 
   function rememberCandidates(applied: readonly { suggestion: Suggestion; replacement: string }[]): void {
@@ -144,51 +156,51 @@ export function mountApp(): void {
     manualBefore = undefined;
     if (before === undefined || !correctionMemory.active()) return;
     const record = manualFeedback(before, state.text, correctionMemory.records());
-    if (record) correctionMemory.save([record]);
+    if (!record) return;
+    typing = undefined;
+    rememberAction([record]);
+    correctionMemory.save([record]);
   }
 
-  function rememberCorrections(previous: number, text: string, applied: readonly { suggestion: Suggestion; replacement: string }[]): void {
+  function rememberAction(records: Correction[]): void {
+    if (!records.length) return;
+    accepted.set(state.version, records);
+    if (accepted.size > 50) accepted.delete(accepted.keys().next().value!);
+  }
+
+  function rememberCorrections(text: string, applied: readonly { suggestion: Suggestion; replacement: string }[]): void {
     if (!correctionMemory.active()) return;
     const protectedText = protectedRanges(text);
-    const records = applied.flatMap(({ suggestion, replacement }) => {
+    const history = correctionMemory.records();
+    const records: Correction[] = [];
+    const contextual: Correction[] = [];
+    for (const { suggestion, replacement } of applied) {
       const source = suggestion.category === "gemini" ? "gemini" : "rule";
+      const edit = { ...suggestion, replacement };
+      const record = makeCorrection(text, edit, source, false, protectedText, history);
+      if (!record) continue;
+      contextual.push(record);
       const spelling = suggestion.category === "spelling" && suggestion.confidence === "high";
-      const record = makeCorrection(text, { ...suggestion, replacement }, source, spelling, protectedText);
-      return record ? [record] : [];
-    });
-    const contextual = applied.flatMap(({ suggestion, replacement }) => {
-      const record = makeCorrection(text, { ...suggestion, replacement }, suggestion.category === "gemini" ? "gemini" : "rule", false, protectedText);
-      return record ? [record] : [];
-    });
-    accepted.set(state.version, { previous, records: contextual });
-    if (accepted.size > 50) accepted.delete(accepted.keys().next().value!);
+      const savedRecord = spelling ? makeCorrection(text, edit, source, true, protectedText, history) : record;
+      if (savedRecord) records.push(savedRecord);
+    }
+    rememberAction(contextual);
     correctionMemory.save(records);
   }
 
   function applySuggestion(suggestion: Suggestion, replacement = selections.get(suggestion.id) ?? suggestion.replacements[0]): void {
-    const { id, start, end, original, category } = suggestion;
+    const { start, end, original } = suggestion;
     if (pending || composing || replacement === undefined) return;
     try {
       flushManualCorrection();
-      const previous = state.version;
       const before = state.text;
       const selection = state.apply([{ start, end, original, replacement }], readSelection());
       if (!selection) return;
       typing = undefined;
       updateEditor(selection);
       rememberCandidates([{ suggestion, replacement }]);
-      rememberCorrections(previous, before, [{ suggestion, replacement }]);
+      rememberCorrections(before, [{ suggestion, replacement }]);
       notify(t("已套用 1 項修正。"));
-      if (category === "gemini") {
-        const shift = replacement.length - (end - start);
-        suggestions = suggestions.filter(item => item.id !== id).map(item =>
-          item.start < end ? item : { ...item, start: item.start + shift, end: item.end + shift });
-        if (suggestions.length) {
-          renderEditorControls();
-          renderSuggestions();
-          return;
-        }
-      }
       refresh(0);
     } catch (error) {
       notify(error instanceof RangeError ? t("修正後會超過字元上限。") : t("文字已更新，正在重新檢查。"));
@@ -258,15 +270,17 @@ export function mountApp(): void {
     return card;
   }
 
-  function visibleSuggestions(): Suggestion[] {
-    const available = withCorrectionMemory(state.text, suggestions, correctionMemory.records(), !localAnalysisPaused);
+  function allSuggestions(): Suggestion[] {
+    const available = withCorrectionMemory(state.text, state.review ?? suggestions, correctionMemory.records(), state.review === undefined);
     return state.visible(available).map((suggestion) => rankCandidates(suggestion, saved.candidates));
   }
 
+  let visible: Suggestion[] = [];
   function renderSuggestions(): void {
     const busy = pending || composing;
-    const available = busy ? [] : visibleSuggestions();
-    applyAll.disabled = busy || !available.some(s => !s.reviewOnly);
+    const available = busy ? [] : allSuggestions();
+    visible = available.slice(0, MAX_SUGGESTIONS);
+    applyAll.disabled = busy || !visible.some(s => !s.reviewOnly);
     grid.setAttribute("aria-busy", String(busy));
     grid.inert = busy;
     if (busy) {
@@ -274,7 +288,6 @@ export function mountApp(): void {
       status.textContent = composing ? t("輸入法組字中") : t("檢查中…");
       return;
     }
-    const visible = available.slice(0, MAX_SUGGESTIONS);
     count.textContent = String(visible.length);
     highlights.render(state.text, visible);
     details.hidden = !visible.length;
@@ -282,7 +295,7 @@ export function mountApp(): void {
     status.textContent = !state.text.trim() ? t("等待輸入")
       : limited || available.length > MAX_SUGGESTIONS ? t("建議過多，顯示前 80 項")
         : visible.length ? t("點文字下方的建議即可替換")
-          : localAnalysisPaused ? t("本機校正已暫停，編輯文字後會恢復。") : t("目前沒有建議");
+          : state.review !== undefined ? t("本機校正已暫停，編輯文字後會恢復。") : t("目前沒有建議");
   }
 
   function renderDetails(visible: Suggestion[]): void {
@@ -290,7 +303,7 @@ export function mountApp(): void {
   }
 
   details.addEventListener("toggle", () => {
-    if (!pending && !composing) renderDetails(visibleSuggestions().slice(0, MAX_SUGGESTIONS));
+    if (!pending && !composing) renderDetails(visible);
   });
 
   function refresh(delay = 240): void {
@@ -299,13 +312,19 @@ export function mountApp(): void {
     suggestions = [];
     selections.clear();
     limited = false;
-    pending = Boolean(state.text.trim()) && !composing && !localAnalysisPaused;
+    if (!state.text.trim()) {
+      unavailable = [];
+      renderModelStatus();
+    }
+    pending = Boolean(state.text.trim()) && !composing && state.review === undefined;
     renderEditorControls();
     renderSuggestions();
     if (!pending) return;
     analysisTimer = setTimeout(() => {
       void analyzer.analyze(state.text, { ...options }).then((result) => {
         if (current !== revision) return;
+        unavailable = result.unavailableModels ?? [];
+        renderModelStatus();
         suggestions = result.suggestions;
         limited = result.limited;
         pending = false;
@@ -332,12 +351,15 @@ export function mountApp(): void {
       && before.start === before.end && before.start === typing.after.start && before.end === typing.after.end);
     const previousText = state.text;
     if (!state.edit(value, before, merge)) return;
-    if (correctionMemory.active()) {
+    const replacedDraft = previousText.length > 0 && before?.start === 0 && before.end === previousText.length;
+    if (replacedDraft || (kind === "insertFromPaste" && !before)) {
+      manualBefore = undefined;
+      clearTimeout(manualTimer);
+    } else if (correctionMemory.active()) {
       manualBefore ??= previousText;
       clearTimeout(manualTimer);
       manualTimer = setTimeout(flushManualCorrection, 700);
     }
-    localAnalysisPaused = false;
     typing = joinsTyping ? { kind, time, after: readSelection() } : undefined;
     refresh();
   }
@@ -356,7 +378,6 @@ export function mountApp(): void {
     typing = undefined;
     flushManualCorrection();
     if (!state.edit(text, readSelection())) return;
-    localAnalysisPaused = false;
     sample = { prefix, text: example.text };
     const end = text.length;
     updateEditor({ start: end, end }, { reveal: choice !== "random" });
@@ -379,8 +400,10 @@ export function mountApp(): void {
     const html = formattedHistory.get(state.version);
     if (html !== undefined) source.innerHTML = html;
     const action = accepted.get(direction === "undo" ? previous : state.version);
-    if (action?.previous === (direction === "undo" ? state.version : previous)) {
-      correctionMemory.save(action.records.map(r => direction === "undo" ? { ...r, source: "reverted" } : r));
+    if (action) {
+      correctionMemory.save(action.map(record => direction === "redo" ? record : {
+        ...record, source: record.source === "reverted" ? "manual" : "reverted",
+      }));
     }
     manualBefore = undefined;
     clearTimeout(manualTimer);
@@ -399,6 +422,9 @@ export function mountApp(): void {
     }
   }
 
+  source.addEventListener("paste", () => {
+    selectionBeforeInput = readSelection();
+  }, { capture: true });
   source.addEventListener("beforeinput", (event) => {
     if (composing || event.isComposing) return;
     if (event.cancelable && (event.inputType === "historyUndo" || event.inputType === "historyRedo")) {
@@ -444,34 +470,27 @@ export function mountApp(): void {
     typing = undefined;
     flushManualCorrection();
     if (!state.edit("", readSelection())) return;
-    localAnalysisPaused = false;
     updateEditor({ start: 0, end: 0 });
     refresh(0);
   });
   undo.addEventListener("click", () => restore("undo"));
-  const homophoneModelControl = required<HTMLInputElement>("#homophone-model");
-  homophoneModelControl.addEventListener("change", () => {
-    options.homophoneModel = homophoneModelControl.checked;
-    refresh(0);
-  });
-  const zhuyinModelControl = required<HTMLInputElement>("#zhuyin-model");
-  zhuyinModelControl.addEventListener("change", () => {
-    options.zhuyinModel = zhuyinModelControl.checked;
-    refresh(0);
-  });
-  const englishModelControl = required<HTMLInputElement>("#english-model");
-  englishModelControl.addEventListener("change", () => {
-    options.englishModel = englishModelControl.checked;
-    refresh(0);
-  });
+  for (const model of ["homophone", "zhuyin", "english"] as const) {
+    const control = required<HTMLInputElement>(`#${model}-model`);
+    control.addEventListener("change", () => {
+      options[`${model}Model`] = control.checked;
+      unavailable = unavailable.filter(item => item !== model);
+      renderModelStatus();
+      if (state.review === undefined) refresh(0);
+    });
+  }
   recheck.addEventListener("click", () => {
-    if (localAnalysisPaused) return;
+    if (state.review !== undefined) return;
     state.resetIgnored();
     refresh(0);
   });
   applyAll.addEventListener("click", () => {
     if (pending || composing) return;
-    const applied = visibleSuggestions().filter(s => !s.reviewOnly).flatMap((suggestion) => {
+    const applied = visible.filter(s => !s.reviewOnly).flatMap((suggestion) => {
       const replacement = suggestion.replacements[0];
       return replacement === undefined ? [] : [{ suggestion, replacement }];
     });
@@ -479,14 +498,13 @@ export function mountApp(): void {
       ({ start, end, original, replacement }));
     try {
       flushManualCorrection();
-      const previous = state.version;
       const before = state.text;
       const selection = state.apply(edits, readSelection());
       if (!selection) return;
       typing = undefined;
       updateEditor(selection);
       rememberCandidates(applied);
-      rememberCorrections(previous, before, applied);
+      rememberCorrections(before, applied);
       notify(t("已套用 {count} 項修正。", { count: edits.length }));
       refresh(0);
     } catch (error) {
@@ -516,9 +534,12 @@ export function mountApp(): void {
   const gemini = mountGemini(settings, {
     readDraft: () => composing ? "" : state.text,
     async prepareDraft(text) {
-      const { suggestions: rules } = await analyzer.analyze(text, {
-        ...options,
-      });
+      const current = revision;
+      const { suggestions: rules, unavailableModels } = await analyzer.analyze(text, { ...options });
+      if (revision === current) {
+        unavailable = unavailableModels ?? [];
+        renderModelStatus();
+      }
       const prepared = restoreZhuyinKeys(text, rules);
       return { text: prepared, rules, preferences: correctionMemory.shareWithGemini()
         ? geminiPreferences(prepared, correctionMemory.records()) : [] };
@@ -529,8 +550,9 @@ export function mountApp(): void {
       revision++;
       selections.clear();
       if (next.length) state.resetIgnored();
-      localAnalysisPaused = true;
-      suggestions = next;
+      state.review = next;
+      suggestions = [];
+      typing = undefined;
       pending = limited = false;
       renderEditorControls();
       renderSuggestions();
@@ -553,6 +575,7 @@ export function mountApp(): void {
     },
   );
   onLocaleChange(renderSuggestions);
+  onLocaleChange(renderModelStatus);
   // Respect browser-restored drafts without persisting any text ourselves.
   updateEditor();
   refresh();

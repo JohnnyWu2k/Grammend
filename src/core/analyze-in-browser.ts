@@ -2,7 +2,7 @@ import { readEnglishModel } from "./english-context";
 import { analyze } from "./analyze";
 import { mayNeedZhuyinDictionary } from "./keyboard-recovery";
 import { protectedRanges } from "./protected";
-import type { AnalysisOptions, AnalysisResult } from "./types";
+import type { AnalysisOptions, AnalysisResult, ModelName } from "./types";
 import { readWikiModel } from "./wiki-context";
 import { installZhuyinDictionary } from "./zhuyin";
 import { withZhuyinFourgrams } from "./zhuyin-ranking";
@@ -52,9 +52,10 @@ export async function analyzeInBrowser(text: string, options: AnalysisOptions): 
     && mayNeedZhuyinDictionary(text, options.mode, protectedRanges(text));
   const needsContext = options.homophoneModel && options.mode !== "english" && /[一-鿿]{3}/.test(text);
   const wiki = needsContext ? loadWikiModel() : undefined;
-  const zhuyin = options.zhuyinModel && needsZhuyin ? loadZhuyinModel() : undefined;
-  const english = options.englishModel && options.mode !== "zhuyin"
-    && /[A-Za-z]{2}/.test(text) ? loadEnglishModel() : undefined;
+  const needsKeyboard = options.zhuyinModel && needsZhuyin;
+  const needsEnglish = options.englishModel && options.mode !== "zhuyin" && /[A-Za-z]{2}/.test(text);
+  const zhuyin = needsKeyboard ? loadZhuyinModel() : undefined;
+  const english = needsEnglish ? loadEnglishModel() : undefined;
   if (needsZhuyin && Date.now() >= retryAfter) {
     // A versioned static asset; no user text is included in the request.
     load ??= fetch(new URL("../data/mcbopomofo.generated.txt", import.meta.url), {
@@ -76,5 +77,11 @@ export async function analyzeInBrowser(text: string, options: AnalysisOptions): 
     await load;
   }
   const [context, keyboard, englishContext] = await Promise.all([wiki, zhuyin, english]);
-  return analyze(text, options, { homophones: context?.suggest, zhuyin: keyboard, english: englishContext });
+  const result = analyze(text, options, { homophones: context?.suggest, zhuyin: keyboard, english: englishContext });
+  const unavailable: ModelName[] = [];
+  if (needsContext && !context) unavailable.push("homophone");
+  if (needsKeyboard && !keyboard) unavailable.push("zhuyin");
+  if (needsEnglish && !englishContext) unavailable.push("english");
+  if (unavailable.length) result.unavailableModels = unavailable;
+  return result;
 }

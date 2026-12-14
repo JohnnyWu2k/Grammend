@@ -28,7 +28,10 @@ export interface Suggestion extends TextRange {
   message: string;
 }
 
+export type ModelName = "homophone" | "zhuyin" | "english";
+
 export interface AnalysisResult {
+  unavailableModels?: ModelName[];
   suggestions: Suggestion[];
   limited: boolean;
 }

@@ -118,7 +118,7 @@ export function mountFormatting(editor: RichEditor, changed: () => void) {
     editor.setSelectionRange(start, end);
     changed();
   });
-  function insert(text: string) {
+  function insert(text: string, inputType: string) {
     const start = editor.selectionStart;
     const range = editor.range(start, editor.selectionEnd);
     range.deleteContents();
@@ -127,11 +127,15 @@ export function mountFormatting(editor: RichEditor, changed: () => void) {
       editor.append(document.createElement("br"));
     }
     editor.setSelectionRange(start + text.length, start + text.length);
-    editor.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
+    editor.dispatchEvent(new InputEvent("input", { bubbles: true, inputType }));
   }
   editor.onbeforeinput = e => {
-    if (["insertParagraph", "insertLineBreak"].includes(e.inputType)) { e.preventDefault(); insert("\n"); }
+    if (["insertParagraph", "insertLineBreak"].includes(e.inputType)) { e.preventDefault(); insert("\n", e.inputType); }
   };
-  editor.onpaste = e => { e.preventDefault(); insert((e.clipboardData?.getData("text/plain") ?? "").replace(/\r\n?/g, "\n")); };
+  editor.onpaste = e => {
+    e.preventDefault();
+    const text = e.clipboardData?.getData("text/plain");
+    if (text) insert(text.replace(/\r\n?/g, "\n"), "insertFromPaste");
+  };
   editor.ondrop = e => e.preventDefault();
 }

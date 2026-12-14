@@ -75,7 +75,7 @@
               <details id="correction-memory">
                 <summary data-i18n>個人修正記憶</summary>
                 <label data-i18n class="settings-switch"><input id="remember-corrections" type="checkbox" role="switch" disabled /> 將修正片段存到我的帳號</label>
-                <p data-i18n>記住採用的短修正與必要的鄰近文字，供日後比對相同用法。</p>
+                <p data-i18n>記住短修正和鄰近文字。相同用法採用兩次後才可批次套用，有歧義時仍需個別確認。</p>
                 <label data-i18n class="settings-switch"><input id="share-gemini-preferences" type="checkbox" role="switch" disabled /> 本次登入使用 Gemini 時，附上最多 6 筆與草稿相關的用字選擇</label>
                 <p id="correction-memory-status" role="status"></p>
                 <ul id="correction-memory-list"></ul>
@@ -86,6 +86,7 @@
               <label data-i18n class="settings-switch"><input type="checkbox" id="homophone-model" role="switch"> 試用本機繁中同音字模型</label>
               <label data-i18n class="settings-switch"><input type="checkbox" id="zhuyin-model" role="switch"> 試用本機注音鍵碼還原模型</label>
               <label data-i18n class="settings-switch"><input type="checkbox" id="english-model" role="switch"> 試用本機英文拼字與動詞模型</label>
+              <p id="model-settings-status" role="status" hidden></p>
             </section>
             <details class="settings-section gemini-settings" id="gemini-settings">
               <summary>Gemini</summary>
@@ -167,7 +168,7 @@
                 <button data-i18n type="button" class="quiet-button" id="clear" disabled>清空</button>
                 <button data-i18n type="button" class="quiet-button" id="undo" aria-label="復原上一步" disabled><span aria-hidden="true">↶ </span>復原</button>
                 <button data-i18n type="button" class="copy-button" id="copy" disabled><span aria-hidden="true">⧉</span>複製</button>
-                <button data-i18n type="button" class="button primary preferred-apply" id="apply-preferred" aria-label="套用所有建議的第一順位" title="套用所有建議的第一順位" disabled>套用</button>
+                <button data-i18n type="button" class="button primary preferred-apply" id="apply-preferred" aria-label="套用目前顯示且可批次處理的第一順位建議" title="套用目前顯示且可批次處理的第一順位建議" disabled>套用</button>
               </div>
             </div>
             <div class="editor-surface">
@@ -176,6 +177,7 @@
               <div class="editor-annotations"><div data-i18n id="inline-fixes" role="group" aria-label="編輯框內的校正建議"></div></div>
             </div>
           </div>
+          <p class="gemini-status" id="model-status" role="status" hidden></p>
           <p class="gemini-status" id="gemini-status" role="status"></p>
           <div class="suggestions-section">
             <div class="suggestions-heading"><div><h3 data-i18n>校正建議 <span id="suggestion-count">0</span></h3><p id="analysis-status" role="status">等待輸入</p></div><div class="review-actions"><span data-i18n class="confidence-legend" data-confidence="high">高信心</span><span data-i18n class="confidence-legend" data-confidence="medium">待確認</span><button data-i18n type="button" id="recheck" class="quiet-button" disabled>重新檢查</button></div></div>
@@ -189,7 +191,7 @@
         <section class="about-section page-width" id="about" aria-labelledby="about-title">
           <div class="about-heading"><h2 data-i18n id="about-title">關於</h2><p data-i18n>Grammend 字在必得，免費整理文字，也找回切錯輸入法的那句話。</p></div>
           <div class="feature-grid">
-            <article><span class="feature-icon" aria-hidden="true">Aa</span><h3 data-i18n>就在同一個方框編輯</h3><p data-i18n>點原字下方可看候選或直接替換。右上角「套用」會一次套用每項建議的第一順位候選。</p></article>
+            <article><span class="feature-icon" aria-hidden="true">Aa</span><h3 data-i18n>就在同一個方框編輯</h3><p data-i18n>點原字下方可看候選或直接替換。右上角「套用」只會處理目前顯示的第一順位候選，需要個別確認的建議會保留。</p></article>
             <article><span class="feature-icon keyboard-icon" aria-hidden="true">ㄅ</span><h3 data-i18n>切錯輸入法，也接得住</h3><p data-i18n>用超過八萬筆讀音和前後文還原注音，也能辨識直接輸入的注音符號。</p></article>
             <article><span class="feature-icon" aria-hidden="true">⌁</span><h3 data-i18n>你的文字，只屬於你</h3><p data-i18n>即時校正在瀏覽器執行。只有執行 Gemini 文字修復或自訂指令時，才會將編輯器全文傳給 Google Gemini。</p></article>
           </div>

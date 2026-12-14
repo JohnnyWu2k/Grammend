@@ -152,3 +152,25 @@ describe("single editor state", () => {
     expect(state.text).toBe("My corrected draft.");
   });
 });
+
+test("review survives undo, redo and partial batches with shifted offsets until the next edit", () => {
+  const state = new EditorState("a b c d");
+  const review = ["a", "b", "c", "d"].map((original, index): Suggestion => ({
+    id: original, original, start: index * 2, end: index * 2 + 1,
+    replacements: [original.repeat(3)], category: "gemini", confidence: "medium", message: "",
+  }));
+  state.review = review;
+  state.apply([edit(review[2]!), edit(review[0]!)]);
+  expect(state.text).toBe("aaa b ccc d");
+  expect(state.review.map(s => s.start)).toEqual([4, 10]);
+  state.undo();
+  expect(state.review).toEqual(review);
+  state.redo();
+  expect(state.review.map(s => s.start)).toEqual([4, 10]);
+  state.apply(state.review.map(edit));
+  expect(state.review).toEqual([]);
+  state.edit(state.text + "!");
+  expect(state.review).toBeUndefined();
+  state.undo();
+  expect(state.review).toEqual([]);
+});
