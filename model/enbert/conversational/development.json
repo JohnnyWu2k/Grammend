@@ -1,0 +1,1506 @@
+{
+  "sampling": {
+    "real_dialogues": 3378,
+    "synthetic_dialogues": 72,
+    "ewt": 1800,
+    "conversation_edits": 44287,
+    "ewt_edits": 30051
+  },
+  "selected": 13,
+  "settings": [
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.25,
+      "aux_offset": -1.0,
+      "policy": {
+        "review": [
+          2.522398930960165,
+          1.0415268370246742,
+          2.048255287826529
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 505,
+            "strict": 494,
+            "flags": 14,
+            "extra": 13
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 984,
+            "strict": 957,
+            "flags": 35,
+            "extra": 42
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 309,
+            "strict": 299,
+            "flags": 16,
+            "extra": 22
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 170,
+            "strict": 164,
+            "flags": 5,
+            "extra": 7
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 105,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 279,
+            "strict": 277,
+            "flags": 2,
+            "extra": 14
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 95,
+            "strict": 95,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 29,
+            "strict": 27,
+            "flags": 1,
+            "extra": 12
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 50,
+            "strict": 50,
+            "flags": 0,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.25,
+      "aux_offset": 0.0,
+      "policy": {
+        "review": [
+          2.358862295398787,
+          1.5283364962214607,
+          0.8821427702213737
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 515,
+            "strict": 502,
+            "flags": 12,
+            "extra": 15
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 992,
+            "strict": 964,
+            "flags": 35,
+            "extra": 43
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 295,
+            "strict": 286,
+            "flags": 18,
+            "extra": 22
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 182,
+            "strict": 176,
+            "flags": 5,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 107,
+            "strict": 106,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 278,
+            "flags": 3,
+            "extra": 4
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 92,
+            "strict": 92,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.25,
+      "aux_offset": 1.0,
+      "policy": {
+        "review": [
+          2.522398930960165,
+          1.752668434452152,
+          0.8821427702213737
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 505,
+            "strict": 491,
+            "flags": 13,
+            "extra": 16
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 993,
+            "strict": 964,
+            "flags": 35,
+            "extra": 43
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 306,
+            "strict": 297,
+            "flags": 16,
+            "extra": 21
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 182,
+            "strict": 176,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 105,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 277,
+            "strict": 275,
+            "flags": 3,
+            "extra": 9
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 90,
+            "strict": 89,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 28,
+            "strict": 27,
+            "flags": 1,
+            "extra": 6
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.5,
+      "aux_offset": -1.0,
+      "policy": {
+        "review": [
+          2.4232559159230984,
+          1.3756689382842717,
+          0.891779041914771
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 507,
+            "strict": 493,
+            "flags": 13,
+            "extra": 15
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 976,
+            "strict": 947,
+            "flags": 35,
+            "extra": 42
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 286,
+            "strict": 277,
+            "flags": 17,
+            "extra": 21
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 5,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 278,
+            "flags": 3,
+            "extra": 4
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 94,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.5,
+      "aux_offset": 0.0,
+      "policy": {
+        "review": [
+          2.04747786163272,
+          2.226035275102318,
+          0.891779041914771
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 535,
+            "strict": 520,
+            "flags": 12,
+            "extra": 17
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 988,
+            "strict": 959,
+            "flags": 35,
+            "extra": 42
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 270,
+            "strict": 262,
+            "flags": 17,
+            "extra": 19
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 110,
+            "strict": 109,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 278,
+            "strict": 276,
+            "flags": 3,
+            "extra": 3
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 87,
+            "strict": 87,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.5,
+      "aux_offset": 1.0,
+      "policy": {
+        "review": [
+          2.4232559159230984,
+          2.2070558351916767,
+          0.891779041914771
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 507,
+            "strict": 494,
+            "flags": 13,
+            "extra": 14
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 973,
+            "strict": 947,
+            "flags": 35,
+            "extra": 38
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 283,
+            "strict": 276,
+            "flags": 17,
+            "extra": 18
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 5,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 273,
+            "strict": 271,
+            "flags": 3,
+            "extra": 3
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 87,
+            "strict": 87,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.75,
+      "aux_offset": -1.0,
+      "policy": {
+        "review": [
+          2.3524955475050575,
+          1.7844868884218694,
+          0.9014153136081683
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 513,
+            "strict": 501,
+            "flags": 12,
+            "extra": 13
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 964,
+            "strict": 939,
+            "flags": 35,
+            "extra": 39
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 268,
+            "strict": 261,
+            "flags": 17,
+            "extra": 20
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 279,
+            "strict": 277,
+            "flags": 3,
+            "extra": 3
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 94,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 26,
+            "strict": 25,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.75,
+      "aux_offset": 0.0,
+      "policy": {
+        "review": [
+          2.3524955475050575,
+          1.840674079262481,
+          0.9014153136081683
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 513,
+            "strict": 500,
+            "flags": 12,
+            "extra": 14
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 984,
+            "strict": 957,
+            "flags": 35,
+            "extra": 40
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 288,
+            "strict": 280,
+            "flags": 17,
+            "extra": 20
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 278,
+            "flags": 3,
+            "extra": 3
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 94,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 15,
+      "steps": 180,
+      "positive_weight": 2,
+      "weight": 0.75,
+      "aux_offset": 1.0,
+      "policy": {
+        "review": [
+          2.3524955475050575,
+          2.273146751514914,
+          0.9014153136081683
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 513,
+            "strict": 500,
+            "flags": 12,
+            "extra": 14
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 969,
+            "strict": 942,
+            "flags": 35,
+            "extra": 39
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 273,
+            "strict": 265,
+            "flags": 17,
+            "extra": 19
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 276,
+            "strict": 274,
+            "flags": 3,
+            "extra": 3
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 90,
+            "strict": 90,
+            "flags": 0,
+            "extra": 1
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.25,
+      "aux_offset": -1.0,
+      "policy": {
+        "review": [
+          2.3728270689639843,
+          1.1729077228226485,
+          0.5085623109237984
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 508,
+            "strict": 495,
+            "flags": 13,
+            "extra": 14
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 988,
+            "strict": 960,
+            "flags": 35,
+            "extra": 41
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 295,
+            "strict": 286,
+            "flags": 16,
+            "extra": 21
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 185,
+            "strict": 179,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 106,
+            "strict": 105,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 282,
+            "strict": 279,
+            "flags": 3,
+            "extra": 6
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 93,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 28,
+            "strict": 27,
+            "flags": 1,
+            "extra": 3
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.25,
+      "aux_offset": 0.0,
+      "policy": {
+        "review": [
+          2.3728270689639843,
+          1.2603483516418634,
+          0.5085623109237984
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 508,
+            "strict": 496,
+            "flags": 12,
+            "extra": 13
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 998,
+            "strict": 970,
+            "flags": 35,
+            "extra": 42
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 305,
+            "strict": 295,
+            "flags": 17,
+            "extra": 23
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 185,
+            "strict": 179,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 106,
+            "strict": 105,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 277,
+            "flags": 3,
+            "extra": 5
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 92,
+            "strict": 91,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 28,
+            "strict": 27,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.25,
+      "aux_offset": 1.0,
+      "policy": {
+        "review": [
+          2.3728270689639843,
+          1.4520922972576282,
+          0.6743782039981171
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 508,
+            "strict": 494,
+            "flags": 13,
+            "extra": 15
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 999,
+            "strict": 968,
+            "flags": 35,
+            "extra": 46
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 309,
+            "strict": 299,
+            "flags": 16,
+            "extra": 24
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 182,
+            "strict": 175,
+            "flags": 6,
+            "extra": 7
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 106,
+            "strict": 105,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 276,
+            "flags": 3,
+            "extra": 10
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 92,
+            "strict": 90,
+            "flags": 0,
+            "extra": 3
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 28,
+            "strict": 27,
+            "flags": 1,
+            "extra": 6
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.5,
+      "aux_offset": -1.0,
+      "policy": {
+        "review": [
+          2.010777267460387,
+          1.1812852885368237,
+          0.4762499094682578
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 530,
+            "strict": 517,
+            "flags": 13,
+            "extra": 14
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 1002,
+            "strict": 975,
+            "flags": 35,
+            "extra": 41
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 289,
+            "strict": 281,
+            "flags": 16,
+            "extra": 21
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 107,
+            "strict": 106,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 283,
+            "strict": 280,
+            "flags": 3,
+            "extra": 5
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 93,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 28,
+            "strict": 27,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.5,
+      "aux_offset": 0.0,
+      "policy": {
+        "review": [
+          2.131739168657323,
+          1.1032026133161965,
+          0.4762499094682578
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 519,
+            "strict": 508,
+            "flags": 11,
+            "extra": 12
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 1011,
+            "strict": 985,
+            "flags": 35,
+            "extra": 40
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 309,
+            "strict": 300,
+            "flags": 18,
+            "extra": 22
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 107,
+            "strict": 106,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 283,
+            "strict": 280,
+            "flags": 3,
+            "extra": 5
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 93,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 28,
+            "strict": 27,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.5,
+      "aux_offset": 1.0,
+      "policy": {
+        "review": [
+          2.010777267460387,
+          2.0191066934113873,
+          0.4762499094682578
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 530,
+            "strict": 516,
+            "flags": 12,
+            "extra": 15
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 997,
+            "strict": 969,
+            "flags": 35,
+            "extra": 40
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 284,
+            "strict": 276,
+            "flags": 17,
+            "extra": 19
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 107,
+            "strict": 106,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 278,
+            "strict": 275,
+            "flags": 3,
+            "extra": 4
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 90,
+            "strict": 89,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.75,
+      "aux_offset": -1.0,
+      "policy": {
+        "review": [
+          2.0354043708710376,
+          1.1567773829703052,
+          0.34756776160373787
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 515,
+            "strict": 503,
+            "flags": 11,
+            "extra": 13
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 983,
+            "strict": 959,
+            "flags": 35,
+            "extra": 39
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 285,
+            "strict": 278,
+            "flags": 18,
+            "extra": 21
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 178,
+            "flags": 6,
+            "extra": 5
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 281,
+            "strict": 278,
+            "flags": 3,
+            "extra": 5
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 95,
+            "strict": 94,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.75,
+      "aux_offset": 0.0,
+      "policy": {
+        "review": [
+          2.0354043708710376,
+          1.222931635684051,
+          0.34756776160373787
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 515,
+            "strict": 503,
+            "flags": 11,
+            "extra": 13
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 995,
+            "strict": 968,
+            "flags": 35,
+            "extra": 42
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 297,
+            "strict": 288,
+            "flags": 18,
+            "extra": 23
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 277,
+            "flags": 3,
+            "extra": 5
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 93,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 2
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "leaves": 31,
+      "steps": 160,
+      "positive_weight": 1,
+      "weight": 0.75,
+      "aux_offset": 1.0,
+      "policy": {
+        "review": [
+          2.0354043708710376,
+          1.7366738721648711,
+          0.34756776160373787
+        ]
+      },
+      "metrics": {
+        "dev": {
+          "spelling": {
+            "pairs": 592,
+            "hits": 515,
+            "strict": 502,
+            "flags": 11,
+            "extra": 14
+          },
+          "all": {
+            "pairs": 1224,
+            "hits": 990,
+            "strict": 962,
+            "flags": 35,
+            "extra": 39
+          },
+          "verb": {
+            "pairs": 441,
+            "hits": 292,
+            "strict": 283,
+            "flags": 18,
+            "extra": 19
+          },
+          "usage": {
+            "pairs": 191,
+            "hits": 183,
+            "strict": 177,
+            "flags": 6,
+            "extra": 6
+          }
+        },
+        "spoken-dev": {
+          "spelling": {
+            "pairs": 117,
+            "hits": 105,
+            "strict": 104,
+            "flags": 1,
+            "extra": 1
+          },
+          "all": {
+            "pairs": 350,
+            "hits": 280,
+            "strict": 277,
+            "flags": 3,
+            "extra": 4
+          },
+          "verb": {
+            "pairs": 117,
+            "hits": 94,
+            "strict": 93,
+            "flags": 0,
+            "extra": 2
+          },
+          "auxiliary": {
+            "pairs": 58,
+            "hits": 27,
+            "strict": 26,
+            "flags": 1,
+            "extra": 1
+          },
+          "usage": {
+            "pairs": 58,
+            "hits": 54,
+            "strict": 54,
+            "flags": 1,
+            "extra": 0
+          }
+        }
+      }
+    }
+  ]
+}

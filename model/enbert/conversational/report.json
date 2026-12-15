@@ -1,0 +1,190 @@
+{
+  "policy": {
+    "review": [
+      2.131739168657323,
+      1.1032026133161965,
+      0.4762499094682578
+    ]
+  },
+  "digests": {
+    "paired": "64d475c67d362faa4c22a5182d8d00b442280ad64da0c7053eb1d1960a5b3570",
+    "spoken": "da9d50a2eaf217c89c477affcf3547ddcc724d72723366be904723b7f10affea",
+    "conversational": "b3afe46f44d6d87dacdb235606980ee07f1c20555ca1759561fe051654f24082"
+  },
+  "dev": {
+    "spelling": {
+      "pairs": 592,
+      "hits": 519,
+      "strict": 508,
+      "flags": 11,
+      "extra": 12
+    },
+    "all": {
+      "pairs": 1224,
+      "hits": 1011,
+      "strict": 985,
+      "flags": 35,
+      "extra": 40
+    },
+    "verb": {
+      "pairs": 441,
+      "hits": 309,
+      "strict": 300,
+      "flags": 18,
+      "extra": 22
+    },
+    "usage": {
+      "pairs": 191,
+      "hits": 183,
+      "strict": 177,
+      "flags": 6,
+      "extra": 6
+    }
+  },
+  "spoken-dev": {
+    "spelling": {
+      "pairs": 117,
+      "hits": 107,
+      "strict": 106,
+      "flags": 1,
+      "extra": 1
+    },
+    "all": {
+      "pairs": 350,
+      "hits": 283,
+      "strict": 280,
+      "flags": 3,
+      "extra": 5
+    },
+    "verb": {
+      "pairs": 117,
+      "hits": 94,
+      "strict": 93,
+      "flags": 0,
+      "extra": 2
+    },
+    "auxiliary": {
+      "pairs": 58,
+      "hits": 28,
+      "strict": 27,
+      "flags": 1,
+      "extra": 2
+    },
+    "usage": {
+      "pairs": 58,
+      "hits": 54,
+      "strict": 54,
+      "flags": 1,
+      "extra": 0
+    }
+  },
+  "test": {
+    "usage": {
+      "pairs": 184,
+      "hits": 180,
+      "strict": 173,
+      "flags": 9,
+      "extra": 7
+    },
+    "all": {
+      "pairs": 1149,
+      "hits": 951,
+      "strict": 927,
+      "flags": 35,
+      "extra": 39
+    },
+    "verb": {
+      "pairs": 415,
+      "hits": 283,
+      "strict": 278,
+      "flags": 11,
+      "extra": 17
+    },
+    "spelling": {
+      "pairs": 550,
+      "hits": 488,
+      "strict": 476,
+      "flags": 15,
+      "extra": 15
+    }
+  },
+  "external": {
+    "tense": {
+      "pairs": 130,
+      "hits": 16,
+      "strict": 16,
+      "flags": 0,
+      "extra": 3
+    },
+    "all": {
+      "pairs": 520,
+      "hits": 314,
+      "strict": 309,
+      "flags": 8,
+      "extra": 11
+    },
+    "agreement": {
+      "pairs": 130,
+      "hits": 92,
+      "strict": 90,
+      "flags": 2,
+      "extra": 4
+    },
+    "participle": {
+      "pairs": 130,
+      "hits": 82,
+      "strict": 81,
+      "flags": 5,
+      "extra": 2
+    },
+    "base": {
+      "pairs": 130,
+      "hits": 124,
+      "strict": 122,
+      "flags": 1,
+      "extra": 2
+    }
+  },
+  "spoken-test": {
+    "spelling": {
+      "pairs": 168,
+      "hits": 149,
+      "strict": 149,
+      "flags": 1,
+      "extra": 1
+    },
+    "all": {
+      "pairs": 500,
+      "hits": 429,
+      "strict": 429,
+      "flags": 5,
+      "extra": 5
+    },
+    "usage": {
+      "pairs": 84,
+      "hits": 83,
+      "strict": 83,
+      "flags": 0,
+      "extra": 0
+    },
+    "auxiliary": {
+      "pairs": 83,
+      "hits": 52,
+      "strict": 52,
+      "flags": 3,
+      "extra": 4
+    },
+    "verb": {
+      "pairs": 165,
+      "hits": 145,
+      "strict": 145,
+      "flags": 1,
+      "extra": 0
+    }
+  },
+  "colloquial": {
+    "n": 30,
+    "flagged": []
+  },
+  "qualified": false
+}
