@@ -1,0 +1,92 @@
+{
+  "simple": {
+    "n": 26,
+    "exact": 15,
+    "hit": 17,
+    "miss": 9,
+    "other": 0,
+    "clean": 26,
+    "flags": 0
+  },
+  "tense": {
+    "n": 68,
+    "exact": 24,
+    "hit": 26,
+    "miss": 37,
+    "other": 5,
+    "clean": 68,
+    "flags": 0
+  },
+  "perfect": {
+    "n": 18,
+    "exact": 5,
+    "hit": 5,
+    "miss": 11,
+    "other": 2,
+    "clean": 18,
+    "flags": 0
+  },
+  "progressive": {
+    "n": 18,
+    "exact": 0,
+    "hit": 0,
+    "miss": 16,
+    "other": 2,
+    "clean": 18,
+    "flags": 0
+  },
+  "perfect_progressive": {
+    "n": 6,
+    "exact": 4,
+    "hit": 4,
+    "miss": 1,
+    "other": 1,
+    "clean": 6,
+    "flags": 0
+  },
+  "agreement": {
+    "n": 12,
+    "exact": 9,
+    "hit": 9,
+    "miss": 2,
+    "other": 1,
+    "clean": 12,
+    "flags": 0
+  },
+  "clean": {
+    "n": 0,
+    "exact": 0,
+    "hit": 0,
+    "miss": 0,
+    "other": 0,
+    "clean": 36,
+    "flags": 0
+  },
+  "speech": {
+    "n": 194,
+    "exact": 46,
+    "hit": 47,
+    "miss": 144,
+    "other": 3,
+    "clean": 194,
+    "flags": 3
+  },
+  "legacy": {
+    "n": 50,
+    "exact": 40,
+    "hit": 40,
+    "miss": 8,
+    "other": 2,
+    "clean": 60,
+    "flags": 0
+  },
+  "spoken": {
+    "n": 0,
+    "exact": 0,
+    "hit": 0,
+    "miss": 0,
+    "other": 0,
+    "clean": 30,
+    "flags": 0
+  }
+}

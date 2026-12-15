@@ -1,0 +1,122 @@
+[simple]
+Yesterday afternoon the nurse [takes|took] a second sample.
+A few weeks ago I [meet|met] the new baker at a fair.
+Late last night we [hear|heard] a crash upstairs.
+The first camera [breaks|broke] during the final rehearsal yesterday.
+In 2017, my sister [buys|bought] a tiny flat near the station.
+Our clients [choose|chose] another venue last Friday.
+The storm [leaves|left] three villages without power two days ago.
+At dawn yesterday a fox [runs|ran] across the frozen pond.
+Before he retired, Martin [teaches|taught] chemistry at a rural school.
+The hotel [sends|sent] an apology the day after we left.
+As a child, I [keep|kept] my savings in a glass jar.
+Our team [wins|won] its first medal last summer.
+After the curtain fell, the crowd [begins|began] to cheer.
+The committee [holds|held] a public hearing in 2009.
+Those letters [come|came] in the mail yesterday.
+Three winters ago a pipe [freezes|froze] under the porch.
+In those days the children [walk|walked] five miles to school.
+An hour ago he [calls|called] from a pay phone.
+I [lose|lost] my red scarf on the train last week.
+When the alarm rang, we [stop|stopped] the experiment.
+These days the bakery [sold|sells] bread online.
+Now the council [offered|offers] free bus passes to residents.
+Every Tuesday the choir [met|meets] in the library, and it still welcomes visitors.
+At present the trust [owned|owns] two farms in the valley.
+Currently the factory [made|makes] only spare parts.
+My parents still live here and my father [ran|runs] the grocery store.
+[perfect]
+By the time the ferry arrived, the fog [has|had] already cleared.
+She [has|had] never seen a glacier before she went to Iceland.
+Before the hearing began, we [have|had] reviewed every page.
+By midnight last night the last guest [has|had] gone home.
+I [have|had] just finished the repairs when the lights went out.
+The birds [have|had] already flown south by the time the snow came.
+He [has|had] lost the key long before the landlord called.
+When the doors opened, the queue [has|had] already grown to fifty people.
+By the end of 2012, they [have|had] built two shelters.
+We [have|had] never heard that name until we met the detective.
+The hospital [had|has] treated forty patients so far this week.
+To date, the authors [had|have] received no complaints.
+Since January she [had|has] written six articles and is now editing a seventh.
+I [had|have] never eaten anything like this in my life, and I love it.
+Up to now the team [had|has] won every match.
+So far this year the volunteers [had|have] collected a ton of glass.
+The river [had|has] risen by two feet since yesterday and is still rising.
+We [had|have] made five trips so far today.
+[progressive]
+At noon yesterday I [am|was] carrying boxes up the stairs.
+They [are|were] watching the parade when the rain started.
+Last night around ten she [is|was] driving home from work.
+While we [are|were] eating dinner, somebody knocked on the door.
+The baby [is|was] sleeping when the visitors arrived.
+Yesterday morning the workers [are|were] painting the fence.
+This time last week he [is|was] flying over the ocean.
+We [are|were] still waiting for a taxi at midnight last Saturday.
+I [am|was] cleaning the kitchen when the phone rang.
+A year ago our neighbors [are|were] living in a tent.
+Right now the chef [was|is] preparing your order.
+Please be quiet, I [was|am] recording a message right now.
+At this very moment the finalists [were|are] taking their seats.
+Look outside! It [was|is] raining again.
+We [were|are] checking the figures at the moment.
+The train [was|is] now approaching platform five.
+Currently both teams [were|are] working on a solution.
+Listen! The children [were|are] singing next door.
+[perfect_progressive]
+She [has|had] been working all night when the call came.
+By the time we reached shore, it [has|had] been raining for hours.
+The children [have|had] been playing outside for an hour before the bell rang.
+I [have|had] been looking for the receipt until I found it in my coat.
+He [had|has] been studying since sunrise and is still at his desk.
+We [had|have] been waiting here since noon and the bus still isn't here.
+[agreement]
+The printer [need|needs] a fresh cartridge.
+The twins [likes|like] orange juice.
+Your friend [have|has] a good point.
+Both of my cousins [is|are] doctors.
+My daughter [work|works] in a museum.
+The flowers [looks|look] beautiful.
+That little boy [are|is] my nephew.
+We [has|have] several questions.
+The dancers [was|were] late for practice.
+Her uncle [were|was] very kind.
+These tickets [costs|cost] a fortune.
+He [drive|drives] a blue truck.
+[clean]
+The notice I received yesterday says the office is closed.
+If the signal is weak, try moving the antenna.
+She told me yesterday that she lives near the hospital.
+He works in a shop that opened last year.
+The manager has a copy of last week's report.
+I am wearing the coat I bought yesterday.
+We have been here before.
+Did you see the match last night?
+Did she go home when it started raining?
+Yesterday's victory is a big deal for the club.
+Does this bus stop at the museum?
+When I was little, I wanted to be a pilot.
+He used to live here, but now he lives in Rome.
+She will be working late tomorrow.
+They will have reached Paris by then.
+The train leaves at six tomorrow morning.
+I wish she were here right now.
+If I had more time, I would visit my friends.
+By the time you get home, I will have finished dinner.
+I have known her since she was a child.
+The building has stood here since 1890.
+It has been three years since I last saw him.
+The package that came yesterday is missing a label.
+Last night was fun, but today is even better.
+I thought you said the shop opens at nine.
+This is the first time I have tried skiing.
+Water boils at a hundred degrees Celsius.
+Have you ever been to Boston?
+You should have called before you left.
+We were going to call, but the meeting ran late.
+The first thing she does every morning is make tea.
+He said that the earth moves around the sun.
+My old car finally broke down last Monday.
+What were you doing when the fire started?
+The room was empty a minute ago.
+Tomorrow we are visiting the new factory.

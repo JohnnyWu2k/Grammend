@@ -1,0 +1,64 @@
+{
+  "train": 8199,
+  "finite_train": 5500,
+  "dev": 1067,
+  "finite_dev": 642,
+  "anchored_dev": 316,
+  "grid": [
+    {
+      "cutoff": 2,
+      "recovered": 292,
+      "flags": 1
+    },
+    {
+      "cutoff": 2.5,
+      "recovered": 284,
+      "flags": 1
+    },
+    {
+      "cutoff": 3,
+      "recovered": 275,
+      "flags": 0
+    },
+    {
+      "cutoff": 3.5,
+      "recovered": 257,
+      "flags": 0
+    },
+    {
+      "cutoff": 4,
+      "recovered": 238,
+      "flags": 0
+    },
+    {
+      "cutoff": 4.5,
+      "recovered": 214,
+      "flags": 0
+    },
+    {
+      "cutoff": 5,
+      "recovered": 168,
+      "flags": 0
+    },
+    {
+      "cutoff": 6,
+      "recovered": 82,
+      "flags": 0
+    },
+    {
+      "cutoff": 7,
+      "recovered": 0,
+      "flags": 0
+    },
+    {
+      "cutoff": 8,
+      "recovered": 0,
+      "flags": 0
+    }
+  ],
+  "selected": {
+    "cutoff": 3,
+    "recovered": 275,
+    "flags": 0
+  }
+}
