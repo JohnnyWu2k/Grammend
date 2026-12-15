@@ -24,7 +24,7 @@ def datasets(part):
     return loadset(part), cache(part)
 
 
-def score(rows, lookup, names):
+def score(rows, lookup, names, chooser=choose):
     heads = {
         name: json.loads((here / (name + ".json")).read_text())
         for name in names
@@ -40,7 +40,7 @@ def score(rows, lookup, names):
                 x = lookup[key]
                 if w in forms:
                     proposals = {
-                        name: choose(w, key, x, m) for name, m in heads.items()
+                        name: chooser(w, key, x, m) for name, m in heads.items()
                     }
                     if "fiction" in names:
                         proposals["fiction"] = pick(w, key, masked(x), params, model)
