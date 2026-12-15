@@ -6,15 +6,23 @@ import type { Suggestion } from "./types";
 
 type Language = "zh" | "en";
 const simplified: Record<string, string> = mapping;
-const sessions = new Map<Language, Promise<MaskedModel>>();
+const sessions = new Map<Language, Promise<Session>>();
 let initialized: Promise<void> | undefined;
+interface Prediction {
+  scores: Float32Array;
+  hidden?: Float32Array;
+}
 export interface MaskedModel {
   tokens(text: string): number[];
   token(word: string): number;
   predict(before: string, after: string): Promise<Float32Array>;
 }
 
-export function bert(lang: Language): Promise<MaskedModel> {
+interface Session extends MaskedModel {
+  infer(before: string, after: string): Promise<Prediction>;
+}
+
+export function bert(lang: Language): Promise<Session> {
   const existing = sessions.get(lang);
   if (existing) return existing;
   const session = create(lang).catch((error) => {
@@ -45,7 +53,20 @@ export function wordPieces(text: string, vocab: Map<string, number>): number[] {
   });
 }
 
-async function create(lang: Language): Promise<MaskedModel> {
+// The pinned en.onnx already describes the decoder input as a GraphProto
+// value_info (field 13). Promote it to an output (12) in the private buffer,
+// never in Cache Storage. No second model, protobuf reserialization or copy.
+const decoderInput = "/cls/predictions/transform/LayerNorm/Add_1_output_0";
+export function exposeDecoder(data: ArrayBuffer) {
+  const tail = new Uint8Array(data, Math.max(0, data.byteLength - 512));
+  const tag = "\x6a\x3b\x0a\x33" + decoderInput + "\x12\x04\x0a\x02\x08\x01";
+  const pos = String.fromCharCode(...tail).indexOf(tag);
+  if (pos < 0) return false;
+  tail[pos] = 0x62;
+  return true;
+}
+
+async function create(lang: Language): Promise<Session> {
   initialized ??= readAsset("ort-wasm-simd-threaded.wasm")
     .then((data) => {
       ort.env.wasm.numThreads = 1;
@@ -66,34 +87,45 @@ async function create(lang: Language): Promise<MaskedModel> {
   const token = (s: string) =>
     vocab.get(lang === "zh" ? (simplified[s] ?? s) : s.toLowerCase()) ?? vocab.get(s) ?? 100;
   const tokens = (s: string) => (lang === "zh" ? Array.from(s.replace(/\s/g, ""), token) : wordPieces(s, vocab));
-  const session = await ort.InferenceSession.create(await readAsset(lang === "zh" ? "zh.onnx" : "en.onnx"), {
+  const data = await readAsset(lang === "zh" ? "zh.onnx" : "en.onnx");
+  const withHidden = lang === "en" && exposeDecoder(data);
+  const session = await ort.InferenceSession.create(data, {
     executionProviders: ["wasm"],
   });
-  const memo = new Map<string, Float32Array>();
-  return {
-    tokens,
-    token,
-    async predict(before, after) {
-      const limit = lang === "zh" ? 8 : 12;
-      const left = tokens(before.slice(lang === "zh" ? -8 : -96)).slice(-limit);
-      const right = tokens(after.slice(0, lang === "zh" ? 8 : 96)).slice(0, limit);
-      const ids = [101, ...left, 103, ...right, 102];
-      const key = ids.join(",");
-      const cached = memo.get(key);
-      if (cached) return cached;
-      const feeds: Record<string, ort.Tensor> = {};
-      for (const name of session.inputNames) {
-        const input = name === "input_ids" ? ids : ids.map(() => (name === "attention_mask" ? 1 : 0));
-        feeds[name] = new ort.Tensor("int64", BigInt64Array.from(input, BigInt), [1, ids.length]);
-      }
-      const output = await session.run(feeds);
+  const memo = new Map<string, Prediction>();
+  async function infer(before: string, after: string) {
+    const limit = lang === "zh" ? 8 : 12;
+    const left = tokens(before.slice(lang === "zh" ? -8 : -96)).slice(-limit);
+    const right = tokens(after.slice(0, lang === "zh" ? 8 : 96)).slice(0, limit);
+    const ids = [101, ...left, 103, ...right, 102];
+    const key = ids.join(",");
+    const cached = memo.get(key);
+    if (cached) return cached;
+    const feeds: Record<string, ort.Tensor> = {};
+    for (const name of session.inputNames) {
+      const input = name === "input_ids" ? ids : ids.map(() => (name === "attention_mask" ? 1 : 0));
+      feeds[name] = new ort.Tensor("int64", BigInt64Array.from(input, BigInt), [1, ids.length]);
+    }
+    const output = await session.run(feeds);
+    try {
       const logits = output[session.outputNames[0]!]!;
-      const offset = (left.length + 1) * words.length;
-      const scores = (logits.data as Float32Array).slice(offset, offset + words.length);
-      logits.dispose();
+      const mask = left.length + 1;
+      const scores = (logits.data as Float32Array).slice(mask * words.length, (mask + 1) * words.length);
+      const hidden = withHidden
+        ? (output[decoderInput]!.data as Float32Array).slice(mask * 768, (mask + 1) * 768)
+        : undefined;
       if (memo.size >= 24) memo.delete(memo.keys().next().value!);
-      memo.set(key, scores);
-      return scores;
+      const result = { scores, hidden };
+      memo.set(key, result);
+      return result;
+    } finally {
+      for (const tensor of Object.values(output)) tensor.dispose();
+    }
+  }
+  return {
+    tokens, token, infer,
+    async predict(before, after) {
+      return (await infer(before, after)).scores;
     },
   };
 }

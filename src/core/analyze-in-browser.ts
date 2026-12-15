@@ -1,3 +1,4 @@
+import { reviewTense } from "./english-tense";
 import { readAsset } from "./model-store";
 import { balanced } from "./bert-chinese";
 import { bert, rerank } from "./bert";
@@ -108,6 +109,14 @@ export async function analyzeInBrowser(text: string, options: AnalysisOptions): 
     }
   }
   result.suggestions = result.suggestions.filter((item) => !skip.has(item.id));
+  if (englishContext && !unavailable.includes("english")) {
+    try {
+      await reviewTense(text, result, budget);
+    } catch {
+      unavailable.push("english");
+    }
+    result.suggestions.sort((a, b) => a.start - b.start || a.end - b.end);
+  }
   if (unavailable.length) result.unavailableModels = unavailable;
   return result;
 }
