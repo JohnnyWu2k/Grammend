@@ -1,0 +1,27 @@
+{
+  "target": {
+    "spelling": {
+      "hit": 526,
+      "flags": 13,
+      "abstained": 53,
+      "missing": 1,
+      "outranked": 12
+    },
+    "verb": {
+      "hit": 285,
+      "flags": 17,
+      "abstained": 132,
+      "outranked": 24
+    },
+    "usage": {
+      "hit": 179,
+      "flags": 5,
+      "abstained": 12
+    }
+  },
+  "flag_source": {
+    "unknown": 24,
+    "verb": 6,
+    "usage": 6
+  }
+}
