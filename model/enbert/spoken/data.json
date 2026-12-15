@@ -1,0 +1,46 @@
+{
+  "test": {
+    "pairs": 500,
+    "kinds": {
+      "spelling": 168,
+      "usage": 84,
+      "auxiliary": 83,
+      "verb": 165
+    },
+    "topics": {
+      "hotel": 500
+    },
+    "sha256": "a0289c3eb3f9794bf217c734bd9321c479556732c4d0d1373df62634837a66ff"
+  },
+  "dev": {
+    "pairs": 350,
+    "kinds": {
+      "spelling": 117,
+      "verb": 117,
+      "auxiliary": 58,
+      "usage": 58
+    },
+    "topics": {
+      "coffee": 350
+    },
+    "sha256": "6f5bab8c22025d2650d9d1fac01fd0c0f1a799b2e2331d53a1a44b8f42ab6d8f"
+  },
+  "train": {
+    "pairs": 3450,
+    "kinds": {
+      "verb": 1151,
+      "spelling": 1150,
+      "usage": 575,
+      "auxiliary": 574
+    },
+    "topics": {
+      "synthetic": 72,
+      "uber": 712,
+      "pizza": 671,
+      "movie": 772,
+      "auto": 469,
+      "restaurant": 754
+    },
+    "sha256": "2dbc8cceddf531591579c9298acb0f1b208e7ba80ce3dc62ebaa0ab034d9af2e"
+  }
+}
