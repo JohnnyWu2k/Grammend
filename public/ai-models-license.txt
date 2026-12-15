@@ -241,3 +241,13 @@ SOFTWARE.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+English tense classifier (time.json)
+Grammend, derived from Universal Dependencies English Web Treebank r2.16
+by the UD English EWT contributors and original generated examples.
+https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16
+https://github.com/JohnnyWu2k/Grammend/tree/faac54bac7677cbc1c598667379d7f2c2045c514/model/enbert/temporal
+Trained projection and boosted decision trees, CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+The English BERT graph has an additional output enabled in memory.
+The downloaded Apache 2.0 weights are unchanged.

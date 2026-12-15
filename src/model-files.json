@@ -53,5 +53,10 @@
     "source": "src/data/mcbopomofo.generated.txt",
     "size": 1740303,
     "sha": "169cd5f75e4c1c70e2493ab21447687a1fdbd24cf0edb5e6aa42ccf328b53519"
+  },
+  "time.json": {
+    "source": "model/enbert/temporal/time.json",
+    "size": 62028,
+    "sha": "1d24bf70829e5d2b9af709334ee787229fb8418d7b4dd0b997a009cf35245ab5"
   }
 }

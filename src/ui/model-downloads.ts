@@ -15,12 +15,13 @@ export function mountDownloads(changed: (m: ModelName, on: boolean) => void) {
     const row = document.createElement("div");
     row.className = "model-row";
     row.innerHTML =
-      '<label class="settings-switch"><input type="checkbox" role="switch"><span></span></label><small></small><button type="button"></button><progress max="100"></progress>';
+      '<label class="settings-switch"><input type="checkbox" role="switch"><span></span></label><small></small><button type="button"></button><button type="button" class="remove-model" hidden></button><progress max="100"></progress>';
     panel.append(row);
     const input = row.querySelector("input")!,
       label = row.querySelector("span")!,
       detail = row.querySelector("small")!;
     const button = row.querySelector("button")!,
+      removeButton = row.querySelector<HTMLButtonElement>(".remove-model")!,
       bar = row.querySelector("progress")!;
     input.id = m + "-model";
     input.onchange = () => {
@@ -31,12 +32,13 @@ export function mountDownloads(changed: (m: ModelName, on: boolean) => void) {
       }
       changed(m, input.checked);
     };
-    button.onclick = async () => {
+    button.onclick = () => act(false);
+    removeButton.onclick = () => act(true);
+    async function act(remove: boolean) {
       if (busy) {
         controller?.abort();
         return;
       }
-      const remove = state?.ready.includes(m);
       if (remove && !confirm(t("移除此模型？其他模型需要的共用檔案會保留。"))) return;
       error = "";
       busy = m;
@@ -73,54 +75,67 @@ export function mountDownloads(changed: (m: ModelName, on: boolean) => void) {
         controller = undefined;
         await sync();
       }
-    };
-    return { m, input, label, detail, button, bar };
+    }
+    return { row, m, input, label, detail, button, removeButton, bar };
   });
   const message = document.createElement("p");
   message.setAttribute("role", "status");
   panel.append(message);
   function render() {
-    for (const { m, input, label, detail, button, bar } of rows) {
+    for (const { row, m, input, label, detail, button, removeButton, bar } of rows) {
       const ready = state?.ready.includes(m);
+      const installed = state?.installed.includes(m);
+      const outdated = state?.updates.includes(m);
       const loading = busy === m && !!controller;
+      row.classList.toggle("has-update", !!outdated && !loading);
       input.disabled = !ready || !!busy;
       label.textContent = t(names[m]);
       button.disabled = !state || (!!busy && !loading);
-      button.textContent = t(loading ? "取消" : ready ? "移除" : "下載");
+      button.hidden = !!installed && !outdated && !loading;
+      button.textContent = t(loading ? "取消" : installed ? "更新" : "下載");
       button.setAttribute("aria-label", button.textContent + " " + label.textContent);
+      removeButton.hidden = !installed || loading;
+      removeButton.disabled = !!busy;
+      removeButton.textContent = t("移除");
+      removeButton.setAttribute("aria-label", t("移除") + " " + label.textContent);
       bar.setAttribute("aria-label", label.textContent);
-      detail.textContent = loading
-        ? percent + "%"
-        : ready
-          ? t("已下載")
-          : state
-            ? (bytes(state.missing(m)) / 1e6).toFixed(1) + " MB"
-            : "";
+      const remaining = state ? bytes(state.missing(m)) : 0;
+      const size = remaining < 1000000
+        ? Math.ceil(remaining / 1000) + " KB"
+        : (remaining / 1e6).toFixed(1) + " MB";
+      detail.textContent = loading ? percent + "%"
+        : !state ? "" : installed && !outdated ? t("已是最新") : size;
       bar.hidden = !loading;
       bar.value = percent;
     }
     message.textContent = t(unsupported ? "這個瀏覽器無法儲存模型。" : error);
     message.hidden = !message.textContent;
   }
+  let revision = 0;
   async function sync() {
     if (busy) return;
+    const request = ++revision;
+    const previous = state;
     try {
-      state = await inventory(await openStore());
+      const next = await inventory(await openStore());
+      if (busy || request !== revision) return;
+      state = next;
       unsupported = false;
     } catch {
+      if (busy || request !== revision) return;
       state = undefined;
       unsupported = true;
     }
     for (const { m, input } of rows) {
       let enabled = input.checked;
       try {
-        if (!state?.ready.includes(m)) localStorage.removeItem("grammend.enabled." + m);
+        if (state && !state.installed.includes(m)) localStorage.removeItem("grammend.enabled." + m);
         enabled = localStorage.getItem("grammend.enabled." + m) === "true";
       } catch {
         /* local storage may be blocked */
       }
       const checked = !!state?.ready.includes(m) && enabled;
-      if (checked !== input.checked) {
+      if (checked !== input.checked || (checked && previous?.updates.includes(m) && !state?.updates.includes(m))) {
         input.checked = checked;
         changed(m, checked);
       }

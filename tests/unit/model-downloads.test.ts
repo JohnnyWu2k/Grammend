@@ -6,12 +6,15 @@ import type { Suggestion } from "../../src/core/types";
 
 function cacheFixture() {
   const paths = new Set<string>();
+  const responses = new Map<string, Response>();
   const path = (key: string | Request) =>
     typeof key === "string" ? key : key.url.slice("https://test.invalid".length);
   const store = {
+    match: async (k: string) => paths.has(k) ? responses.get(k)?.clone() ?? new Response("installed") : undefined,
     keys: async () => Array.from(paths, (p) => new Request("https://test.invalid" + p)),
     delete: async (k: string | Request) => paths.delete(path(k)),
-    put: async (k: string) => {
+    put: async (k: string, value: Response) => {
+      responses.set(k, value);
       paths.add(k);
     },
   } as unknown as Cache;
@@ -88,4 +91,52 @@ test("context can reorder decoded choices and protect a likely English original"
       model,
     ),
   ).toBe(false);
+});
+
+test("an update verifies the delta, keeps v1 usable after failure and commits the new version last", async () => {
+  const { store, paths } = cacheFixture();
+  const marker = "/ai/installed/english";
+  const asset = "/ai/time.json?v=" + files["time.json"].sha;
+  paths.add(marker);
+  for (const a of packs.english) if (a !== "time.json") paths.add("/ai/" + a + "?v=" + files[a].sha);
+  expect((await inventory(store)).updates).toEqual(["english"]);
+  expect((await inventory(store)).ready).toEqual(["english"]);
+  const old = new Set(paths);
+  const signal = new AbortController().signal;
+  const request = spyOn(globalThis, "fetch").mockResolvedValue(new Response("incomplete"));
+  try {
+    await expect(download(store, "english", signal, () => {})).rejects.toThrow("verification");
+    await clean(store);
+    expect(paths).toEqual(old);
+    expect((await inventory(store)).ready).toEqual(["english"]);
+    const head = await Bun.file(files["time.json"].source).bytes();
+    request.mockResolvedValue(new Response(head));
+    const progress: number[] = [];
+    await download(store, "english", signal, n => progress.push(n));
+    expect(progress.at(-1)).toBe(100);
+    expect(progress.some(n => n > 0 && n < 100)).toBe(true);
+    expect(request.mock.calls.map(args => args[0])).toEqual([asset, asset]);
+    await clean(store);
+    expect(paths).toEqual(new Set([...old, asset]));
+    expect((await inventory(store)).updates).toEqual([]);
+    await download(store, "english", signal, () => {});
+    expect(request).toHaveBeenCalledTimes(2);
+    await clean(store, "english");
+    expect(paths.size).toBe(0);
+  } finally {
+    request.mockRestore();
+  }
+});
+
+test("cleanup preserves other installed versions and never activates an uncommitted head", async () => {
+  const { store, paths } = cacheFixture();
+  const previous = "/ai/spoken.bin?v=previous";
+  await store.put("/ai/installed/homophone", new Response(JSON.stringify([previous])));
+  paths.add(previous);
+  paths.add("/ai/installed/english");
+  for (const a of packs.english) paths.add("/ai/" + a + "?v=" + files[a].sha);
+  expect((await inventory(store)).updates).toContain("english");
+  await clean(store);
+  expect(paths.has(previous)).toBe(true);
+  expect((await inventory(store)).missing("english")).toEqual(["time.json"]);
 });
