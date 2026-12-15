@@ -52,12 +52,18 @@ def encoder():
 
 
 def correct(texts, mode):
-    base = json.loads(
-        subprocess.check_output(["bun", "rules.ts"], input=json.dumps(texts).encode())
-    )
     thresholds = json.loads((here / "dev.json").read_text())["combined"]["policy"][mode]
     params = load()
     model = json.loads((here / "combined.json").read_text())
+    return review(
+        texts, thresholds, lambda w, key, x: pick(w, key, masked(x), params, model)
+    )
+
+
+def review(texts, thresholds, verb_picker):
+    base = json.loads(
+        subprocess.check_output(["bun", "rules.ts"], input=json.dumps(texts).encode())
+    )
     run = encoder()
     from fit import role
 
@@ -74,7 +80,7 @@ def correct(texts, mode):
                 continue
             x = run(key)
             if w in groups:
-                v, g = pick(w, key, masked(x), params, model)
+                v, g = verb_picker(w, key, x)
             else:
                 c = candidate(w, x, A)
                 if not c:
@@ -86,7 +92,7 @@ def correct(texts, mode):
         yield edits
 
 
-if __name__ == "__main__":
+def cli(correct, here):
     if sys.argv[1] == "--regression":
         rows = [
             s.split("\t")
@@ -112,3 +118,7 @@ if __name__ == "__main__":
     else:
         for s, edits in zip(sys.argv[1:], correct(sys.argv[1:], "review")):
             print(s, [(s[i:j], v) for i, (j, v) in sorted(edits.items())])
+
+
+if __name__ == "__main__":
+    cli(correct, here)

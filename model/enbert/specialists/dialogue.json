@@ -1,0 +1,14 @@
+{
+  "control": {
+    "total": 240,
+    "hits": 186,
+    "both": 66,
+    "pairs": 120
+  },
+  "specialists": {
+    "total": 240,
+    "hits": 199,
+    "both": 79,
+    "pairs": 120
+  }
+}

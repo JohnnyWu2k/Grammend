@@ -1,0 +1,455 @@
+{
+  "control": {
+    "policy": {
+      "review": [
+        0.5,
+        0.5
+      ],
+      "strict_budget": [
+        2.5,
+        3.5
+      ]
+    },
+    "review": {
+      "tense": {
+        "pairs": 130,
+        "hits": 43,
+        "strict": 38,
+        "flags": 7,
+        "extra": 9
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 392,
+        "strict": 362,
+        "flags": 31,
+        "extra": 41
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 113,
+        "strict": 107,
+        "flags": 9,
+        "extra": 12
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 108,
+        "strict": 100,
+        "flags": 10,
+        "extra": 9
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 128,
+        "strict": 117,
+        "flags": 5,
+        "extra": 11
+      }
+    },
+    "strict_budget": {
+      "tense": {
+        "pairs": 130,
+        "hits": 9,
+        "strict": 9,
+        "flags": 0,
+        "extra": 0
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 249,
+        "strict": 248,
+        "flags": 6,
+        "extra": 2
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 66,
+        "strict": 66,
+        "flags": 2,
+        "extra": 1
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 61,
+        "strict": 60,
+        "flags": 4,
+        "extra": 1
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 113,
+        "strict": 113,
+        "flags": 0,
+        "extra": 0
+      }
+    },
+    "genres": {
+      "academic": {
+        "pairs": 61,
+        "hits": 41,
+        "strict": 37,
+        "flags": 5,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 392,
+        "strict": 362,
+        "flags": 31,
+        "extra": 41
+      },
+      "bio": {
+        "pairs": 52,
+        "hits": 43,
+        "strict": 43,
+        "flags": 0,
+        "extra": 1
+      },
+      "conversation": {
+        "pairs": 96,
+        "hits": 74,
+        "strict": 69,
+        "flags": 4,
+        "extra": 7
+      },
+      "court": {
+        "pairs": 50,
+        "hits": 40,
+        "strict": 35,
+        "flags": 6,
+        "extra": 5
+      },
+      "essay": {
+        "pairs": 99,
+        "hits": 76,
+        "strict": 69,
+        "flags": 5,
+        "extra": 9
+      },
+      "fiction": {
+        "pairs": 81,
+        "hits": 50,
+        "strict": 44,
+        "flags": 7,
+        "extra": 11
+      },
+      "interview": {
+        "pairs": 66,
+        "hits": 56,
+        "strict": 54,
+        "flags": 3,
+        "extra": 3
+      },
+      "letter": {
+        "pairs": 15,
+        "hits": 12,
+        "strict": 11,
+        "flags": 1,
+        "extra": 1
+      }
+    }
+  },
+  "specialists": {
+    "policy": {
+      "review": [
+        0.5,
+        0.5
+      ],
+      "strict_budget": [
+        2.5,
+        3.75
+      ]
+    },
+    "review": {
+      "tense": {
+        "pairs": 130,
+        "hits": 46,
+        "strict": 40,
+        "flags": 5,
+        "extra": 9
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 396,
+        "strict": 363,
+        "flags": 34,
+        "extra": 43
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 111,
+        "strict": 105,
+        "flags": 9,
+        "extra": 12
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 111,
+        "strict": 102,
+        "flags": 12,
+        "extra": 10
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 128,
+        "strict": 116,
+        "flags": 8,
+        "extra": 12
+      }
+    },
+    "strict_budget": {
+      "tense": {
+        "pairs": 130,
+        "hits": 10,
+        "strict": 10,
+        "flags": 0,
+        "extra": 0
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 241,
+        "strict": 240,
+        "flags": 6,
+        "extra": 2
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 62,
+        "strict": 62,
+        "flags": 2,
+        "extra": 1
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 55,
+        "strict": 54,
+        "flags": 4,
+        "extra": 1
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 114,
+        "strict": 114,
+        "flags": 0,
+        "extra": 0
+      }
+    },
+    "genres": {
+      "academic": {
+        "pairs": 61,
+        "hits": 42,
+        "strict": 39,
+        "flags": 4,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 396,
+        "strict": 363,
+        "flags": 34,
+        "extra": 43
+      },
+      "bio": {
+        "pairs": 52,
+        "hits": 42,
+        "strict": 42,
+        "flags": 0,
+        "extra": 1
+      },
+      "conversation": {
+        "pairs": 96,
+        "hits": 74,
+        "strict": 68,
+        "flags": 6,
+        "extra": 8
+      },
+      "court": {
+        "pairs": 50,
+        "hits": 40,
+        "strict": 35,
+        "flags": 6,
+        "extra": 5
+      },
+      "essay": {
+        "pairs": 99,
+        "hits": 77,
+        "strict": 69,
+        "flags": 5,
+        "extra": 10
+      },
+      "fiction": {
+        "pairs": 81,
+        "hits": 54,
+        "strict": 48,
+        "flags": 7,
+        "extra": 9
+      },
+      "interview": {
+        "pairs": 66,
+        "hits": 56,
+        "strict": 53,
+        "flags": 4,
+        "extra": 4
+      },
+      "letter": {
+        "pairs": 15,
+        "hits": 11,
+        "strict": 9,
+        "flags": 2,
+        "extra": 2
+      }
+    }
+  },
+  "fiction": {
+    "policy": {
+      "review": [
+        0.5,
+        0.5
+      ],
+      "strict_budget": [
+        2.5,
+        3.75
+      ]
+    },
+    "review": {
+      "tense": {
+        "pairs": 130,
+        "hits": 49,
+        "strict": 44,
+        "flags": 6,
+        "extra": 10
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 398,
+        "strict": 368,
+        "flags": 32,
+        "extra": 43
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 112,
+        "strict": 107,
+        "flags": 8,
+        "extra": 11
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 109,
+        "strict": 99,
+        "flags": 11,
+        "extra": 12
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 128,
+        "strict": 118,
+        "flags": 7,
+        "extra": 10
+      }
+    },
+    "strict_budget": {
+      "tense": {
+        "pairs": 130,
+        "hits": 9,
+        "strict": 9,
+        "flags": 0,
+        "extra": 0
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 249,
+        "strict": 247,
+        "flags": 5,
+        "extra": 3
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 67,
+        "strict": 66,
+        "flags": 2,
+        "extra": 2
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 60,
+        "strict": 59,
+        "flags": 3,
+        "extra": 1
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 113,
+        "strict": 113,
+        "flags": 0,
+        "extra": 0
+      }
+    },
+    "genres": {
+      "academic": {
+        "pairs": 61,
+        "hits": 41,
+        "strict": 38,
+        "flags": 3,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 398,
+        "strict": 368,
+        "flags": 32,
+        "extra": 43
+      },
+      "bio": {
+        "pairs": 52,
+        "hits": 43,
+        "strict": 43,
+        "flags": 0,
+        "extra": 1
+      },
+      "conversation": {
+        "pairs": 96,
+        "hits": 76,
+        "strict": 70,
+        "flags": 7,
+        "extra": 9
+      },
+      "court": {
+        "pairs": 50,
+        "hits": 42,
+        "strict": 38,
+        "flags": 4,
+        "extra": 4
+      },
+      "essay": {
+        "pairs": 99,
+        "hits": 76,
+        "strict": 68,
+        "flags": 6,
+        "extra": 10
+      },
+      "fiction": {
+        "pairs": 81,
+        "hits": 51,
+        "strict": 45,
+        "flags": 7,
+        "extra": 11
+      },
+      "interview": {
+        "pairs": 66,
+        "hits": 57,
+        "strict": 55,
+        "flags": 4,
+        "extra": 3
+      },
+      "letter": {
+        "pairs": 15,
+        "hits": 12,
+        "strict": 11,
+        "flags": 1,
+        "extra": 1
+      }
+    }
+  }
+}

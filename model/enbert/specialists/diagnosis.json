@@ -1,0 +1,31 @@
+{
+  "tense": {
+    "total": 130,
+    "paired_total": 129,
+    "paired_hits": 96,
+    "hit": 46,
+    "other_below_threshold": 44,
+    "right_below_threshold": 39,
+    "other_above_threshold": 1
+  },
+  "agreement": {
+    "total": 130,
+    "hit": 111,
+    "right_below_threshold": 12,
+    "other_below_threshold": 3,
+    "other_above_threshold": 4
+  },
+  "participle": {
+    "total": 130,
+    "hit": 111,
+    "other_above_threshold": 1,
+    "right_below_threshold": 15,
+    "other_below_threshold": 3
+  },
+  "base": {
+    "total": 130,
+    "hit": 128,
+    "right_below_threshold": 1,
+    "other_below_threshold": 1
+  }
+}

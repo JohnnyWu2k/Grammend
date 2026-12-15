@@ -1,0 +1,19 @@
+{
+  "size": 716,
+  "past": 365,
+  "tense_only": {
+    "hits": 607,
+    "past_hits": 290,
+    "present_hits": 317
+  },
+  "control": {
+    "hits": 619,
+    "past_hits": 293,
+    "present_hits": 326
+  },
+  "specialists": {
+    "hits": 626,
+    "past_hits": 298,
+    "present_hits": 328
+  }
+}

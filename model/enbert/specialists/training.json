@@ -1,0 +1,60 @@
+{
+  "unique": 14497,
+  "tasks": {
+    "tense": {
+      "classes": [
+        4639,
+        3541
+      ],
+      "sources": {
+        "answers": 1077,
+        "newsgroup": 713,
+        "weblog": 856,
+        "reviews": 1472,
+        "email": 862,
+        "matched": 2000,
+        "dialogue": 1200
+      }
+    },
+    "agreement": {
+      "classes": [
+        1679,
+        1360
+      ],
+      "sources": {
+        "weblog": 504,
+        "reviews": 642,
+        "newsgroup": 458,
+        "answers": 828,
+        "email": 607
+      }
+    },
+    "participle": {
+      "classes": [
+        1229,
+        1526
+      ],
+      "sources": {
+        "weblog": 567,
+        "email": 586,
+        "answers": 508,
+        "reviews": 616,
+        "newsgroup": 478
+      }
+    },
+    "construction": {
+      "classes": [
+        3562,
+        4980,
+        2755
+      ],
+      "sources": {
+        "weblog": 1816,
+        "email": 2333,
+        "answers": 2609,
+        "newsgroup": 1681,
+        "reviews": 2858
+      }
+    }
+  }
+}
