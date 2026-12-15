@@ -1,0 +1,17 @@
+{
+  "books": 150000,
+  "dialogue": 1200,
+  "novels_test": {
+    "n": 10000,
+    "hits": 7213,
+    "past": 6693,
+    "balanced_accuracy": 0.7259399231517514
+  },
+  "dialogue_test": {
+    "n": 240,
+    "hits": 240,
+    "past": 120,
+    "balanced_accuracy": 1.0,
+    "both": 120
+  }
+}

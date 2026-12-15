@@ -1,0 +1,230 @@
+{
+  "policy": {
+    "review": [
+      0.5,
+      0.625
+    ],
+    "strict_budget": [
+      2.5,
+      3.875
+    ]
+  },
+  "dev": {
+    "review": {
+      "spelling": {
+        "pairs": 592,
+        "hits": 564,
+        "strict": 533,
+        "flags": 38,
+        "extra": 35
+      },
+      "all": {
+        "pairs": 1224,
+        "hits": 1106,
+        "strict": 1032,
+        "flags": 98,
+        "extra": 101
+      },
+      "verb": {
+        "pairs": 441,
+        "hits": 369,
+        "strict": 339,
+        "flags": 46,
+        "extra": 48
+      },
+      "usage": {
+        "pairs": 191,
+        "hits": 173,
+        "strict": 160,
+        "flags": 14,
+        "extra": 18
+      }
+    },
+    "strict_budget": {
+      "spelling": {
+        "pairs": 592,
+        "hits": 441,
+        "strict": 432,
+        "flags": 12,
+        "extra": 10
+      },
+      "all": {
+        "pairs": 1224,
+        "hits": 802,
+        "strict": 786,
+        "flags": 35,
+        "extra": 31
+      },
+      "verb": {
+        "pairs": 441,
+        "hits": 201,
+        "strict": 197,
+        "flags": 19,
+        "extra": 17
+      },
+      "usage": {
+        "pairs": 191,
+        "hits": 160,
+        "strict": 157,
+        "flags": 4,
+        "extra": 4
+      }
+    }
+  },
+  "test": {
+    "review": {
+      "usage": {
+        "pairs": 184,
+        "hits": 169,
+        "strict": 155,
+        "flags": 19,
+        "extra": 16
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 1039,
+        "strict": 979,
+        "flags": 71,
+        "extra": 83
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 342,
+        "strict": 325,
+        "flags": 26,
+        "extra": 33
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 528,
+        "strict": 499,
+        "flags": 26,
+        "extra": 34
+      }
+    },
+    "strict_budget": {
+      "usage": {
+        "pairs": 184,
+        "hits": 162,
+        "strict": 159,
+        "flags": 5,
+        "extra": 4
+      },
+      "all": {
+        "pairs": 1149,
+        "hits": 759,
+        "strict": 748,
+        "flags": 24,
+        "extra": 19
+      },
+      "verb": {
+        "pairs": 415,
+        "hits": 195,
+        "strict": 193,
+        "flags": 10,
+        "extra": 7
+      },
+      "spelling": {
+        "pairs": 550,
+        "hits": 402,
+        "strict": 396,
+        "flags": 9,
+        "extra": 8
+      }
+    }
+  },
+  "external": {
+    "review": {
+      "tense": {
+        "pairs": 130,
+        "hits": 44,
+        "strict": 39,
+        "flags": 6,
+        "extra": 9
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 392,
+        "strict": 365,
+        "flags": 28,
+        "extra": 38
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 110,
+        "strict": 105,
+        "flags": 8,
+        "extra": 11
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 110,
+        "strict": 104,
+        "flags": 8,
+        "extra": 7
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 128,
+        "strict": 117,
+        "flags": 6,
+        "extra": 11
+      }
+    },
+    "strict_budget": {
+      "tense": {
+        "pairs": 130,
+        "hits": 10,
+        "strict": 10,
+        "flags": 0,
+        "extra": 0
+      },
+      "all": {
+        "pairs": 520,
+        "hits": 233,
+        "strict": 232,
+        "flags": 5,
+        "extra": 2
+      },
+      "agreement": {
+        "pairs": 130,
+        "hits": 55,
+        "strict": 55,
+        "flags": 2,
+        "extra": 1
+      },
+      "participle": {
+        "pairs": 130,
+        "hits": 56,
+        "strict": 55,
+        "flags": 3,
+        "extra": 1
+      },
+      "base": {
+        "pairs": 130,
+        "hits": 112,
+        "strict": 112,
+        "flags": 0,
+        "extra": 0
+      }
+    }
+  },
+  "pud": {
+    "size": 716,
+    "small": {
+      "hits": 509,
+      "past": 289,
+      "present": 220
+    },
+    "prior": {
+      "hits": 626,
+      "past": 298,
+      "present": 328
+    },
+    "combined": {
+      "hits": 633,
+      "past": 305,
+      "present": 328
+    }
+  }
+}

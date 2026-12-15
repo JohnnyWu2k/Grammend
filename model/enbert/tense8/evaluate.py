@@ -44,23 +44,26 @@ def tense(w):
     return None
 
 
-def adjusted(w, key, x, m):
+def adjusted(w, key, x, m, signal=evidence):
     v, g = choose(w, key, x, m)
     a, b = tense(w), tense(v)
     if a is not None and b is not None and a != b:
-        g += 0.15 * (b - a) * float(np.clip(evidence(w, key), -4, 4))
+        g += 0.15 * (b - a) * float(np.clip(signal(w, key), -4, 4))
     return v, g
 
 
-def run():
+def run(signal=evidence, destination=folder):
+    def chooser(w, key, x, m):
+        return adjusted(w, key, x, m, signal)
+
     rows, lookup = datasets("dev")
-    scores = score(rows, lookup, ["specialists"], adjusted)["specialists"]
+    scores = score(rows, lookup, ["specialists"], chooser)["specialists"]
     policy = {"review": tune(scores, None), "strict_budget": tune(scores, 0.029)}
     result = {"policy": policy}
     for part in ["dev", "test", "external"]:
         if part != "dev":
             rows, lookup = datasets(part)
-            scores = score(rows, lookup, ["specialists"], adjusted)["specialists"]
+            scores = score(rows, lookup, ["specialists"], chooser)["specialists"]
         result[part] = {
             k: metrics(scores, [r["kind"] for r in rows], t) for k, t in policy.items()
         }
@@ -69,7 +72,7 @@ def run():
     x, y = design(rows, h)
     m = json.loads((here / "blend.json").read_text())["specialists"]
     prior = x @ m["weights"] + m["bias"]
-    small = np.array([evidence(r["word"], tuple(r["ids"])) for r in rows])
+    small = np.array([signal(r["word"], tuple(r["ids"])) for r in rows])
     result["pud"] = {"size": len(y)}
     for name, s in [
         ("small", small),
@@ -83,7 +86,7 @@ def run():
             "present": int(hit[y == 0].sum()),
         }
     print(result["pud"])
-    (folder / "transfer.json").write_text(json.dumps(result, indent=2) + "\n")
+    (destination / "transfer.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":

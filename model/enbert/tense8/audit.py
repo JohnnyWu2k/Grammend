@@ -8,8 +8,8 @@ from .grammar import folder, forms, root, vector
 from .model import load, measure, restore
 
 
-def candidates():
-    for block in (root / "gum-test.conllu").read_text().split("\n\n"):
+def candidates(filename="gum-test.conllu"):
+    for block in (root / filename).read_text().split("\n\n"):
         rows = [
             line.split("\t")
             for line in block.splitlines()
@@ -38,7 +38,7 @@ def candidates():
             yield vector(words[:start], words[i + 1 :], r[2]), time * 4 + aspect
 
 
-def audit():
+def filtered():
     info = json.loads((folder / "sampling.json").read_text())
     d = np.array(list(candidates()), dtype=[("x", "<u2", 13), ("y", "u1")])
     keys = {row.tobytes()[:24]: i for i, row in enumerate(d)}
@@ -48,7 +48,11 @@ def audit():
             chunk = trained[start : start + 100000].tobytes()
             for i in range(0, len(chunk), 27):
                 keys.pop(chunk[i : i + 24], None)
-    result = measure(restore(), d[list(keys.values())])
+    return d[list(keys.values())]
+
+
+def audit():
+    result = measure(restore(), filtered())
     print(result)
     (folder / "gum.json").write_text(json.dumps(result, indent=2) + "\n")
 

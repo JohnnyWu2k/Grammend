@@ -1,0 +1,26 @@
+{
+  "scale": 0.7989939950710842,
+  "bias": -1.6979588815591957,
+  "train": 1017,
+  "past": 213,
+  "wiki_test": {
+    "total": 570,
+    "correct": 419,
+    "balanced": 0.753970223325062
+  },
+  "books_test": {
+    "total": 759,
+    "correct": 446,
+    "balanced": 0.6711814671814672
+  },
+  "challenge": {
+    "total": 1200,
+    "correct": 898,
+    "balanced": 0.7483333333333333
+  },
+  "gum": {
+    "total": 112,
+    "correct": 96,
+    "balanced": 0.6627051499717035
+  }
+}
