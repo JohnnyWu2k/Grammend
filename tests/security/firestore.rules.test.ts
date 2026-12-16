@@ -184,3 +184,34 @@ test("Gemini commands have three private slots per account", async () => {
   await assertSucceeds(deleteDoc(doc(slots, "1")));
   expect((await assertSucceeds(getDocs(slots))).docs.map((slot) => slot.id)).toEqual(["2", "3"]);
 });
+
+test("only opted-in owners can increment a candidate pair, and deletion remains available", async () => {
+  const db = environment!.authenticatedContext("score-owner").firestore();
+  const owner = doc(db, "users/score-owner");
+  const scores = collection(owner, "choiceScores");
+  const word = doc(scores, "hellp~hello");
+  await assertSucceeds(setDoc(owner, { rememberCorrections: true }));
+  await assertFails(setDoc(word, { count: 1 }));
+  await assertFails(updateDoc(owner, { rememberChoices: 1 }));
+  await assertSucceeds(updateDoc(owner, { rememberChoices: true }));
+  await assertFails(setDoc(word, { count: 2 }));
+  await assertSucceeds(setDoc(word, { count: 1 }));
+  await assertSucceeds(updateDoc(word, { count: 2 }));
+  await assertFails(updateDoc(word, { count: 4 }));
+  await assertFails(updateDoc(word, { count: 3, text: "extra" }));
+  await assertSucceeds(setDoc(doc(scores, "ㄑㄩㄢˊ ㄌㄧˋ~權力"), { count: 1 }));
+  await assertSucceeds(setDoc(doc(scores, "再~在"), { count: 1 }));
+  for (const key of ["full draft~word", "123~word", "x".repeat(25) + "~y"])
+    await assertFails(setDoc(doc(scores, key), { count: 1 }));
+  await assertSucceeds(getDocs(scores));
+  for (const user of [environment!.unauthenticatedContext(), environment!.authenticatedContext("other")]) {
+    const other = collection(user.firestore(), scores.path);
+    await assertFails(getDocs(other));
+    await assertFails(getDoc(doc(other, word.id)));
+    await assertFails(updateDoc(doc(other, word.id), { count: 3 }));
+    await assertFails(deleteDoc(doc(other, word.id)));
+  }
+  await assertSucceeds(updateDoc(owner, { rememberChoices: false }));
+  await assertFails(updateDoc(word, { count: 3 }));
+  await assertSucceeds(deleteDoc(word));
+});

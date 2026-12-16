@@ -66,19 +66,19 @@
               <p id="account-status" role="status">訪客模式：偏好儲存在此瀏覽器。</p>
               <button class="button secondary" id="account-action" type="button" aria-describedby="account-status" disabled>Google 登入</button>
               <label data-i18n class="settings-switch"><input id="sync-preferences" type="checkbox" role="switch" disabled aria-describedby="sync-preferences-note" /> 同步偏好</label>
-              <p data-i18n id="sync-preferences-note">登入可同步偏好與已記住的注音候選。關閉後，此瀏覽器會使用訪客偏好。</p>
-              <details>
-                <summary data-i18n>已記住的注音候選</summary>
-                <p data-i18n id="candidate-preference-empty">套用有多個候選的注音建議後，這裡會顯示記住的選擇。</p>
+              <p data-i18n id="sync-preferences-note">同步開啟時，選字紀錄跟著帳號。關閉後使用此瀏覽器的訪客紀錄。</p>
+              <label data-i18n class="settings-switch"><input id="remember-choices" type="checkbox" role="switch" aria-describedby="choice-note" /> 個人修正記憶</label>
+              <p data-i18n id="choice-note">只記住你親自選用的中英文候選詞和次數，用來調整排序。關閉後保留紀錄。</p>
+              <details id="choice-history">
+                <summary><span data-i18n>用字紀錄</span> <span id="history-count"></span></summary>
+                <p data-i18n id="candidate-preference-empty">還沒有選字紀錄。</p>
+                <div id="history-tools" hidden>
+                  <label data-i18n><input type="checkbox" id="history-all" /> 全選</label>
+                  <button type="button" id="history-delete" disabled></button>
+                  <button type="button" data-i18n id="history-export">下載全部 CSV</button>
+                </div>
                 <ul id="candidate-preference-list"></ul>
-              </details>
-              <details id="correction-memory">
-                <summary data-i18n>個人修正記憶</summary>
-                <label data-i18n class="settings-switch"><input id="remember-corrections" type="checkbox" role="switch" disabled /> 將修正片段存到我的帳號</label>
-                <p data-i18n>記住短修正和鄰近文字。相同用法採用兩次後才可批次套用，有歧義時仍需個別確認。</p>
-                <label data-i18n class="settings-switch"><input id="share-gemini-preferences" type="checkbox" role="switch" disabled /> 本次登入使用 Gemini 時，附上最多 6 筆與草稿相關的用字選擇</label>
-                <p id="correction-memory-status" role="status"></p>
-                <ul id="correction-memory-list"></ul>
+                <p data-i18n id="history-legacy" hidden>舊版注音選擇保留供整理，重新選用後才計分。</p>
               </details>
             </section>
             <section class="settings-section" aria-labelledby="model-settings-title">
@@ -174,6 +174,23 @@
               <div id="editor-highlights" class="editor-highlights" aria-hidden="true"><div class="editor-text"></div></div>
               <rich-editor data-i18n id="source" class="editor-text" contenteditable="true" role="textbox" aria-label="編輯文字" aria-multiline="true" spellcheck="false" data-placeholder="貼上或輸入文字…"></rich-editor>
               <div class="editor-annotations"><div data-i18n id="inline-fixes" role="group" aria-label="編輯框內的校正建議"></div></div>
+            </div>
+          </div>
+          <div class="dictation">
+            <button id="mic" type="button" aria-controls="speech-panel" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>
+              <span data-i18n>語音輸入</span>
+            </button>
+            <span id="speech-status" role="status"></span>
+            <div id="speech-panel" hidden>
+              <p data-i18n>瀏覽器可能將音訊傳給語音服務商。Grammend 不儲存錄音，會保留辨識出的標點。</p>
+              <div class="speech-actions">
+                <select data-i18n id="speech-language" aria-label="語音辨識語言">
+                  <option value="zh-TW">中文（台灣）</option><option value="en-US">English (US)</option>
+                </select>
+                <button id="speech-start" type="button" disabled></button>
+                <button id="speech-cancel" data-i18n type="button">取消</button>
+              </div>
             </div>
           </div>
           <p class="gemini-status" id="model-status" role="status" hidden></p>

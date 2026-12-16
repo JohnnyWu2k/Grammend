@@ -80,23 +80,9 @@ export async function connectAccount(onSession: (session?: AccountSession) => vo
         };
       },
       saveSettings: (settings) => preferences.then((store) => store.saveSettings(settings)),
-      setCandidates: (changes) => preferences.then((store) => store.setCandidates(changes)),
-      watchCorrections(updated, failed) {
-        let active = true;
-        let stop: (() => void) | undefined;
-        void preferences.then((store) => {
-          if (active) stop = store.watchCorrections(updated, failed);
-        }).catch(() => {
-          if (active) failed();
-        });
-        return () => {
-          active = false;
-          stop?.();
-        };
-      },
-      setCorrectionMemory: (enabled) => preferences.then((store) => store.setCorrectionMemory(enabled)),
-      saveCorrections: (records) => preferences.then((store) => store.saveCorrections(records)),
-      deleteCorrection: (id) => preferences.then((store) => store.deleteCorrection(id)),
+      setRemember: (enabled) => preferences.then(store => store.setRemember(enabled)),
+      score: (key) => preferences.then(store => store.score(key)),
+      removeChoices: (rows) => preferences.then(store => store.removeChoices(rows)),
       watchGeminiCommands(updated, failed) {
         let active = true;
         let stop: (() => void) | undefined;

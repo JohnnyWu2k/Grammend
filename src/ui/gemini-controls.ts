@@ -1,5 +1,4 @@
 import { t } from "./locale";
-import type { geminiPreferences } from "../core/correction-memory";
 import type { Suggestion } from "../core/types";
 import { GeminiUserError } from "./gemini-error";
 import { DriveKeyMissing, driveVault } from "./drive-vault";
@@ -9,7 +8,7 @@ import { mountGeminiCommands } from "./gemini-commands";
 
 interface GeminiEditor {
   readDraft: () => string;
-  prepareDraft: (text: string) => Promise<{ text: string; rules: Suggestion[]; preferences: ReturnType<typeof geminiPreferences> }>;
+  prepareDraft: (text: string) => Promise<{ text: string; rules: Suggestion[] }>;
   showSuggestions: (original: string, corrected: string, rules: Suggestion[]) => number;
 }
 
@@ -123,7 +122,7 @@ export function mountGemini(panel: HTMLDialogElement, { readDraft, prepareDraft,
       controller.signal.throwIfAborted();
       status.textContent = instruction ? t("Gemini 正在執行自訂指令…") : t("Gemini 修復中…");
       const output = await repairText(prepared.text, selectedModel, secret,
-        AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]), prepared.preferences, instruction);
+        AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]), instruction);
       if (sending !== controller || readDraft() !== draft) return;
       const count = showSuggestions(draft, output, prepared.rules);
       reviewedDraft = draft;

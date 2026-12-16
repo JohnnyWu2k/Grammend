@@ -68,7 +68,7 @@ export class EditorHighlights {
       button.type = "button";
       button.className = "inline-fix";
       button.dataset.confidence = confidence;
-      const multiple = confidence !== "high" && replacements.length > 1;
+      const multiple = replacements.length > 1;
       const label = visibleReplacement(replacements[0]);
       const action = multiple ? t("查看「{original}」的 {count} 個候選", { original, count: replacements.length }) : t("套用{change}", { change: original ? `「${original}」→「${label}」` : label });
       button.setAttribute("aria-label", `${confidenceLabel(confidence)} · ${action}`);

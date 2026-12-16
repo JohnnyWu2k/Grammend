@@ -41,6 +41,6 @@ describe("Firebase configuration", () => {
     expect(value("Content-Security-Policy")).not.toContain("'unsafe-eval'");
     expect(value("X-Content-Type-Options")).toBe("nosniff");
     expect(value("Referrer-Policy")).toBe("no-referrer");
-    expect(value("Permissions-Policy")).toContain("microphone=()");
+    expect(value("Permissions-Policy")).toContain("microphone=(self)");
   });
 });

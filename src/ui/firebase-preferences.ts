@@ -1,13 +1,12 @@
 import type { FirebaseApp } from "firebase/app";
 import {
-  collection, connectFirestoreEmulator, deleteDoc, doc, getFirestore, limit, onSnapshot, orderBy,
-  query, runTransaction, serverTimestamp, setDoc, writeBatch,
+  collection, connectFirestoreEmulator, deleteDoc, doc, getFirestore, increment, onSnapshot,
+  runTransaction, setDoc, writeBatch,
   type SnapshotMetadata,
 } from "firebase/firestore";
 import type { AnalysisOptions } from "../core/types";
-import { readCorrection, type Correction, type SavedCorrection } from "../core/correction-memory";
 import {
-  EMPTY_PREFERENCES, isCandidateReading, isCandidateWord, readSettings, type Preferences,
+  EMPTY_PREFERENCES, isCandidateReading, isCandidateWord, readSettings, validPair, type history, type Preferences,
 } from "./preferences";
 
 interface SyncState {
@@ -18,12 +17,9 @@ interface SyncState {
 export interface CloudPreferences {
   watch: (updated: (preferences: Preferences, state: SyncState) => void, failed: () => void) => () => void;
   saveSettings: (settings: Partial<AnalysisOptions>) => Promise<void>;
-  setCandidates: (changes: ReadonlyMap<string, string | undefined>) => Promise<void>;
-  watchCorrections: (updated: (enabled: boolean, records: readonly SavedCorrection[]) => void,
-    failed: () => void) => () => void;
-  setCorrectionMemory: (enabled: boolean) => Promise<void>;
-  saveCorrections: (records: readonly Correction[]) => Promise<void>;
-  deleteCorrection: (id: string) => Promise<void>;
+  setRemember: (enabled: boolean) => Promise<void>;
+  score: (key: string) => Promise<void>;
+  removeChoices: (rows: ReturnType<typeof history>) => Promise<void>;
   watchGeminiCommands: (updated: (commands: string[]) => void, failed: () => void) => () => void;
   saveGeminiCommand: (index: number, instruction: string) => Promise<void>;
   importGeminiCommands: (commands: readonly string[]) => Promise<void>;
@@ -35,7 +31,7 @@ export function createPreferencesStore(app: FirebaseApp, emulated: boolean): (ui
   return (uid) => {
     const settingsDoc = doc(database, "users", uid);
     const candidatesCollection = collection(settingsDoc, "candidatePreferences");
-    const corrections = collection(settingsDoc, "corrections");
+    const scores = collection(settingsDoc, "choiceScores");
     const commandCollection = collection(settingsDoc, "geminiCommands");
     const commandSlots = ["1", "2", "3"].map((id) => doc(commandCollection, id));
     return {
@@ -45,12 +41,12 @@ export function createPreferencesStore(app: FirebaseApp, emulated: boolean): (ui
         const publish = () => {
           const metadata = [...states.values()];
           updated(preferences, {
-            loading: states.size < 2,
+            loading: states.size < 3,
             fromCache: metadata.some((state) => state.fromCache),
           });
         };
         const stopSettings = onSnapshot(settingsDoc, { includeMetadataChanges: true }, (snapshot) => {
-          preferences = { ...preferences, settings: readSettings(snapshot.data()) };
+          preferences = { ...preferences, settings: readSettings(snapshot.data()), remember: snapshot.data()?.rememberChoices === true };
           states.set("settings", snapshot.metadata);
           publish();
         }, failed);
@@ -64,59 +60,36 @@ export function createPreferencesStore(app: FirebaseApp, emulated: boolean): (ui
           states.set("candidates", snapshot.metadata);
           publish();
         }, failed);
+        const stopScores = onSnapshot(scores, { includeMetadataChanges: true }, snapshot => {
+          const counts = new Map<string, number>();
+          for (const entry of snapshot.docs) {
+            const { count } = entry.data();
+            if (validPair(entry.id) && Number.isSafeInteger(count) && count > 0) counts.set(entry.id, count);
+          }
+          preferences = { ...preferences, scores: counts };
+          states.set("scores", snapshot.metadata);
+          publish();
+        }, failed);
         return () => {
+          stopScores();
           stopSettings();
           stopCandidates();
         };
       },
       saveSettings: (settings) => setDoc(settingsDoc, settings, { merge: true }),
-      setCandidates(changes) {
-        const batch = writeBatch(database);
-        for (const [reading, word] of changes) {
-          const preference = doc(candidatesCollection, reading);
-          if (word === undefined) batch.delete(preference);
-          else batch.set(preference, { word });
-        }
-        return batch.commit();
-      },
-      watchCorrections(updated, failed) {
-        let enabled = false;
-        let settingsReady = false;
-        let records: SavedCorrection[] | undefined;
-        const publish = () => {
-          if (settingsReady && records) updated(enabled, records);
-        };
-        const stopSettings = onSnapshot(settingsDoc, (snapshot) => {
-          enabled = snapshot.data()?.rememberCorrections === true;
-          settingsReady = true;
-          publish();
-        }, failed);
-        const stopRecords = onSnapshot(query(corrections, orderBy("createdAt", "desc"), limit(100)), (snapshot) => {
-          records = snapshot.docs.flatMap((entry) => {
-            const record = readCorrection(entry.data());
-            return record ? [{ id: entry.id, ...record }] : [];
-          });
-          publish();
-        }, failed);
-        return () => {
-          stopSettings();
-          stopRecords();
-        };
-      },
-      setCorrectionMemory: (enabled) => setDoc(settingsDoc, { rememberCorrections: enabled }, { merge: true }),
-      saveCorrections(records) {
-        // Gemini diffs are bounded, but keep each commit within the Firestore batch limit.
-        const chunks = [];
-        for (let offset = 0; offset < records.length; offset += 400) {
+      setRemember: enabled => setDoc(settingsDoc, { rememberChoices: enabled }, { merge: true }),
+      score: key => setDoc(doc(scores, key), { count: increment(1) }, { merge: true }),
+      async removeChoices(rows) {
+        // An entry can represent both a historical reading and a new score.
+        for (let i = 0; i < rows.length; i += 200) {
           const batch = writeBatch(database);
-          for (const record of records.slice(offset, offset + 400)) {
-            batch.set(doc(corrections), { ...record, createdAt: serverTimestamp() });
+          for (const row of rows.slice(i, i + 200)) {
+            if (row.count) batch.delete(doc(scores, row.key));
+            if (row.legacy) batch.delete(doc(candidatesCollection, row.cue));
           }
-          chunks.push(batch.commit());
+          await batch.commit();
         }
-        return Promise.all(chunks).then(() => undefined);
       },
-      deleteCorrection: (id) => deleteDoc(doc(corrections, id)),
       watchGeminiCommands(updated, failed) {
         return onSnapshot(commandCollection, { includeMetadataChanges: true }, (snapshot) => {
           if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;

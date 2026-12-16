@@ -39,7 +39,7 @@ test("a custom command is sent as the system instruction for that request only",
       return Response.json({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "Bonjour !" }] } }] });
     }) as typeof fetch;
     const signal = new AbortController().signal;
-    expect(await repairText("Hello!", MODELS[0], "dummy-key", signal, [], instruction)).toBe("Bonjour !");
+    expect(await repairText("Hello!", MODELS[0], "dummy-key", signal, instruction)).toBe("Bonjour !");
     await repairText("Hello!", MODELS[0], "dummy-key", signal);
     expect(prompts[0]).toStartWith(instruction);
     expect(prompts[1]).toStartWith("Proofread the user's text.");

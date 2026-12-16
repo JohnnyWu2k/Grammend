@@ -9,11 +9,28 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if owns(userId);
       allow create, update: if owns(userId)
-        && request.resource.data.keys().hasOnly(['mode', 'spacing', 'rememberCorrections'])
-        && request.resource.data.keys().hasAny(['mode', 'spacing', 'rememberCorrections'])
+        && request.resource.data.keys().hasOnly(['mode', 'spacing', 'rememberCorrections', 'rememberChoices'])
+        && request.resource.data.keys().hasAny(['mode', 'spacing', 'rememberCorrections', 'rememberChoices'])
         && (!('mode' in request.resource.data) || request.resource.data.mode in ['auto', 'english', 'zhuyin'])
         && (!('spacing' in request.resource.data) || request.resource.data.spacing is bool)
+        && (!('rememberChoices' in request.resource.data) || request.resource.data.rememberChoices is bool)
         && (!('rememberCorrections' in request.resource.data) || request.resource.data.rememberCorrections is bool);
+
+      match /choiceScores/{pair} {
+        function validScore() {
+          let data = request.resource.data;
+          return owns(userId)
+            && get(/databases/$(database)/documents/users/$(userId)).data.rememberChoices == true
+            && data.keys().hasOnly(['count']) && data.count is int && data.count > 0
+            && data.count <= 2147483647
+            && (pair.matches("^[A-Za-z][A-Za-z'-]{0,23}~[A-Za-z][A-Za-z'-]{0,23}$")
+              || pair.matches('^\\p{Han}{1,8}~\\p{Han}{1,8}$')
+              || pair.matches('^[ㄅ-ㄩ]{1,3}[ˊˇˋ˙]?( [ㄅ-ㄩ]{1,3}[ˊˇˋ˙]?){0,7}~\\p{Han}{1,8}$'));
+        }
+        allow get, list, delete: if owns(userId);
+        allow create: if validScore() && request.resource.data.count == 1;
+        allow update: if validScore() && request.resource.data.count == resource.data.count + 1;
+      }
 
       match /corrections/{record} {
         allow get, list, delete: if owns(userId);

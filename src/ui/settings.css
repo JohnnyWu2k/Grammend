@@ -118,7 +118,6 @@
 .settings-switch input:checked::before { transform: translateX(16px); background: #fff; }
 .settings-switch:has(input:disabled) { color: var(--muted); cursor: default; }
 .settings-switch input:disabled { opacity: .55; }
-#candidate-preference-list, #correction-memory-list { margin-block: 4px; padding-inline-start: 20px; overflow-wrap: anywhere; }
 
 .palette-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
 .palette-options label {
@@ -206,3 +205,64 @@
   color: var(--surface);
 }
 .model-row.has-update .remove-model { grid-column: 3; }
+
+#personal-preferences p { font-size: .8rem; }
+#choice-history { margin-top: 10px; border-block-start: 1px solid var(--line); padding-top: 5px; }
+#choice-history summary { font-weight: 600; font-size: .9rem; }
+#history-count, #candidate-preference-list small {
+  color: var(--green);
+  background: var(--wash);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+#history-tools, .speech-actions, .dictation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#history-tools { justify-content: space-between; gap: 4px; }
+#history-tools label, #candidate-preference-list label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  cursor: pointer;
+  font-size: .82rem;
+}
+#choice-history input { margin: 0; width: 17px; height: 17px; accent-color: var(--green); }
+#history-tools button, .dictation button, .dictation select {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--green);
+  padding-inline: 10px;
+  font-weight: 600;
+  font-size: .82rem;
+}
+#history-tools button { padding-inline: 7px; font-size: .78rem; }
+#history-delete:not(:disabled), #mic.listening { color: #983924; background: #fff1e9; border-color: #edc7b8; }
+#candidate-preference-list {
+  list-style: none;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+  margin-block: 6px;
+  overflow-wrap: anywhere;
+}
+#candidate-preference-list li { border-block-start: 1px solid var(--line); }
+#candidate-preference-list label:has(:checked) { background: var(--wash); }
+#candidate-preference-list small { margin-inline-start: auto; white-space: nowrap; }
+
+.dictation { margin-top: 10px; color: var(--muted); font-size: .85rem; gap: 8px 12px; }
+#mic { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 14px; border-radius: 24px; }
+#mic:hover, #mic[aria-expanded=true]:not(.listening), #history-export:hover { background: var(--wash); }
+#speech-status { flex: 1 1 165px; }
+#speech-status:empty { display: none; }
+#speech-panel { flex-basis: 100%; border: 1px solid var(--line); background: var(--panel); padding: 12px; border-radius: 14px; }
+.speech-actions { margin-top: 10px; }
+#speech-language { font-size: 1rem; font-weight: normal; color: var(--ink); }
+#speech-start { background: var(--green); color: var(--surface); min-height: 44px; }

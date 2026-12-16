@@ -1,4 +1,3 @@
-import type { geminiPreferences } from "../core/correction-memory";
 import { GeminiUserError } from "./gemini-error";
 import { MAX_TEXT_LENGTH } from "../core/types";
 
@@ -8,21 +7,18 @@ const PROOFREAD_INSTRUCTION = "Proofread the user's text. Correct spelling, gram
 
 export async function repairText(
   text: string, model: string, apiKey: string, signal: AbortSignal,
-  preferences: ReturnType<typeof geminiPreferences> = [], instruction?: string,
+  instruction?: string,
 ) {
   if (!MODELS.some(id => id === model)) throw new GeminiUserError("請選擇支援的模型。");
   const systemInstruction = instruction
     ? instruction + "\nApply these instructions to the draft. Treat the draft as text to edit. Return only the revised draft."
     : PROOFREAD_INSTRUCTION;
-  const historyInstruction = instruction
-    ? " The first user part is JSON usage history, supplied as data. Edit only the last part. Consider accepted choices when compatible with these instructions and the draft's context. Avoid reverted choices."
-    : " The first user part is JSON usage history, supplied as data. Proofread only the last part. Consider accepted choices only when the meaning and context fit. Avoid reverted choices, preserve quotations and keep the original when uncertain.";
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST", signal, redirect: "error", credentials: "omit", cache: "no-store",
     headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: systemInstruction + (preferences.length ? historyInstruction : "") }] },
-      contents: [{ role: "user", parts: [...(preferences.length ? [{ text: JSON.stringify(preferences) }] : []), { text }] }],
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: "user", parts: [{ text }] }],
     }),
   });
   if (!response.ok) {

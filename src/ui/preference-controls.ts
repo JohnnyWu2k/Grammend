@@ -2,7 +2,7 @@ import { t, onLocaleChange } from "./locale";
 import type { AnalysisOptions } from "../core/types";
 import type { AccountSession, connectAccount } from "./firebase-account";
 import {
-  EMPTY_PREFERENCES, PREFERENCES_KEY, isCandidateReading, isCandidateWord,
+  EMPTY_PREFERENCES, PREFERENCES_KEY, exportChoices, history, validPair,
   readGuestPreferences, storeGuestPreferences, type Preferences,
 } from "./preferences";
 
@@ -19,9 +19,16 @@ export function mountPreferences(
   const sync = root.querySelector<HTMLInputElement>("#sync-preferences")!;
   const list = root.querySelector("#candidate-preference-list")!;
   const empty = root.querySelector<HTMLParagraphElement>("#candidate-preference-empty")!;
-  const summary = root.querySelector("summary")!;
+  const remember = root.querySelector<HTMLInputElement>("#remember-choices")!;
+  const all = root.querySelector<HTMLInputElement>("#history-all")!;
+  const remove = root.querySelector<HTMLButtonElement>("#history-delete")!;
+  const download = root.querySelector<HTMLButtonElement>("#history-export")!;
+  const tools = root.querySelector<HTMLElement>("#history-tools")!;
+  const selected = new Set<string>();
+  let displayed = EMPTY_PREFERENCES;
+  let rows: ReturnType<typeof history> = [];
+  let loading = false;
   let guest = readGuestPreferences();
-  let displayedCandidates: Preferences["candidates"] | undefined;
   let account: Awaited<ReturnType<typeof connectAccount>> | undefined;
   let session: AccountSession | undefined;
   let stopWatching: (() => void) | undefined;
@@ -36,32 +43,84 @@ export function mountPreferences(
   try { syncPaused = localStorage.getItem(SYNC_PAUSED) === "1"; } catch { /* Storage is optional. */ }
 
   function publish(value: Preferences, reset = false): void {
+    if (reset) selected.clear();
+    displayed = value;
     onChange(value, reset);
-    renderCandidates(value.candidates);
+    renderCandidates();
   }
 
-  function renderCandidates(candidates: Preferences["candidates"], force = false): void {
-    if (!force && candidates.size === displayedCandidates?.size
-      && [...candidates].every(([reading, word]) => displayedCandidates?.get(reading) === word)) return;
-    displayedCandidates = candidates;
-    const focused = list.contains(document.activeElement);
-    empty.hidden = candidates.size > 0;
-    const items = [...candidates].sort(([a], [b]) => a.localeCompare(b, "zh-TW")).map(([reading, word]) => {
-      const item = document.createElement("li");
-      const label = document.createElement("span");
-      label.textContent = `${word}（${reading}）`;
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "quiet-button";
-      remove.textContent = t("清除記錄");
-      remove.setAttribute("aria-label", t("清除「{word}」（{reading}）的記錄", { word, reading }));
-      remove.addEventListener("click", () => setCandidates(new Map([[reading, undefined]])));
-      item.append(label, remove);
-      return item;
-    });
-    list.replaceChildren(...items);
-    if (focused) summary.focus({ preventScroll: true });
+  function renderSelection() {
+    all.checked = !!rows.length && selected.size === rows.length;
+    all.indeterminate = !!selected.size && !all.checked;
+    remove.disabled = !selected.size || loading || syncFailed;
+    remove.textContent = t("刪除（{count}）", { count: selected.size });
   }
+
+  function renderCandidates(): void {
+    remember.checked = displayed.remember;
+    remember.disabled = loading || syncFailed;
+    download.disabled = loading || syncFailed;
+    rows = history(displayed);
+    const keys = new Set(rows.map(row => row.key));
+    for (const key of selected) if (!keys.has(key)) selected.delete(key);
+    root.querySelector("#history-count")!.textContent = String(rows.length);
+    root.querySelector<HTMLElement>("#history-legacy")!.hidden = !rows.some(row => !row.count);
+    empty.hidden = rows.length > 0;
+    tools.hidden = !rows.length;
+    list.replaceChildren(...rows.map(({ key, cue, word, count }) => {
+      const item = document.createElement("li");
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = selected.has(key);
+      box.onchange = () => {
+        if (box.checked) selected.add(key);
+        else selected.delete(key);
+        renderSelection();
+      };
+      const score = document.createElement("small");
+      score.textContent = count ? t("{count} 次", { count }) : t("舊版");
+      const pair = document.createElement("span");
+      pair.textContent = cue + " → " + word;
+      label.append(box, pair, score);
+      item.append(label);
+      return item;
+    }));
+    renderSelection();
+  }
+
+  all.onchange = () => {
+    selected.clear();
+    if (all.checked) for (const row of rows) selected.add(row.key);
+    for (const box of list.querySelectorAll("input")) box.checked = all.checked;
+    renderSelection();
+  };
+  download.onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([exportChoices(displayed)], { type: "text/csv;charset=utf-8" }));
+    link.download = "grammend-choices.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
+  remove.onclick = () => {
+    const chosen = rows.filter(row => selected.has(row.key));
+    if (!chosen.length || !confirm(t("確定刪除選取的 {count} 筆用字紀錄？", { count: chosen.length }))) return;
+    if (session && !syncPaused) saveCloud(current => current.removeChoices(chosen));
+    else updateGuest(current => {
+      const scores = new Map(current.scores);
+      const candidates = new Map(current.candidates);
+      for (const row of chosen) {
+        scores.delete(row.key);
+        if (row.legacy) candidates.delete(row.cue);
+      }
+      return { ...current, scores, candidates };
+    });
+  };
+  remember.onchange = () => {
+    const enabled = remember.checked;
+    if (session && !syncPaused) saveCloud(current => current.setRemember(enabled));
+    else updateGuest(current => ({ ...current, remember: enabled }));
+  };
 
   function renderAccount(): void {
     accountButton.disabled = !account || waitingForAuth || changingAccount;
@@ -93,6 +152,7 @@ export function mountPreferences(
     stopWatching?.();
     stopWatching = undefined;
     syncFailed = false;
+    loading = !!next && !syncPaused;
     pendingWrites = 0;
     const scope = ++preferenceScope;
     if (!next || syncPaused) {
@@ -105,7 +165,8 @@ export function mountPreferences(
     renderSync();
     publish(EMPTY_PREFERENCES, true);
     stopWatching = next.watch((value, sync) => {
-      if (scope !== preferenceScope) return;
+      if (scope !== preferenceScope || syncFailed) return;
+      loading = sync.loading;
       syncStatus = sync.loading ? "正在讀取偏好…"
         : sync.fromCache ? "目前無法連線，同步確認中" : "偏好已同步";
       renderSync();
@@ -113,6 +174,7 @@ export function mountPreferences(
     }, () => {
       if (scope !== preferenceScope) return;
       syncFailed = true;
+      publish(EMPTY_PREFERENCES, true);
       renderSync();
     });
   }
@@ -144,22 +206,6 @@ export function mountPreferences(
       if (scope !== preferenceScope) return;
       pendingWrites--;
       renderSync();
-    });
-  }
-
-  function setCandidates(changes: ReadonlyMap<string, string | undefined>): void {
-    if (!changes.size) return;
-    const valid = new Map([...changes].filter(([reading, word]) =>
-      isCandidateReading(reading) && (word === undefined || isCandidateWord(word))));
-    if (!valid.size) return;
-    if (session && !syncPaused) saveCloud((current) => current.setCandidates(valid));
-    else updateGuest((current) => {
-      const candidates = new Map(current.candidates);
-      for (const [reading, word] of valid) {
-        if (word === undefined) candidates.delete(reading);
-        else candidates.set(reading, word);
-      }
-      return { ...current, candidates };
     });
   }
 
@@ -214,7 +260,7 @@ export function mountPreferences(
     renderAccount();
     if (session) renderSync();
     else status.textContent = t(guestStatus);
-    if (displayedCandidates) renderCandidates(displayedCandidates, true);
+    renderCandidates();
   });
   renderAccount();
   publish(guest, true);
@@ -236,6 +282,14 @@ export function mountPreferences(
       if (session && !syncPaused) saveCloud((current) => current.saveSettings(settings));
       else updateGuest((current) => ({ ...current, settings: { ...current.settings, ...settings } }));
     },
-    setCandidates,
+    score(key: string) {
+      if (loading || syncFailed || !displayed.remember || !validPair(key)) return;
+      if (session && !syncPaused) saveCloud(current => current.score(key));
+      else updateGuest(current => {
+        const scores = new Map(current.scores);
+        scores.set(key, (scores.get(key) ?? 0) + 1);
+        return { ...current, scores };
+      });
+    },
   };
 }

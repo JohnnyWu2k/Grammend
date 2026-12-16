@@ -1,17 +1,15 @@
+import { mountDictation } from "./dictation";
 import { mountDownloads } from "./model-downloads";
 import { t, onLocaleChange, suggestionMessage } from "./locale";
-import { geminiPreferences, makeCorrection, manualFeedback, type Correction, withCorrectionMemory } from "../core/correction-memory";
 import { geminiSuggestions, restoreZhuyinKeys } from "../core/gemini-edits";
-import { protectedRanges } from "../core/protected";
 import { MAX_SUGGESTIONS, MAX_TEXT_LENGTH, type AnalysisOptions, type ModelName, type Category, type Suggestion } from "../core/types";
 import { RichEditor, mountFormatting } from "./rich-editor";
 import { AnalyzerClient } from "./analyzer-client";
-import { mountCorrectionMemory } from "./correction-memory-controls";
 import { createExampleGenerator, type ExampleChoice } from "./examples";
 import { confidenceLabel, EditorHighlights, visibleReplacement } from "./highlights";
 import { mountGemini } from "./gemini-controls";
 import { mountPreferences } from "./preference-controls";
-import { EMPTY_PREFERENCES, candidateReading, rankCandidates, type Preferences } from "./preferences";
+import { EMPTY_PREFERENCES, candidateKey, rankCandidates, type Preferences } from "./preferences";
 import { EditorState, type EditorSelection } from "./state";
 
 const LABELS: Record<Category, string> = {
@@ -44,7 +42,6 @@ export function mountApp(): void {
     ? text.slice(0, MAX_TEXT_LENGTH).replace(/[\uD800-\uDBFF]$/, "") : text;
   const formattedHistory = new Map<number, string>();
   mountFormatting(source, () => {
-    flushManualCorrection();
     state.format(readSelection());
     typing = undefined;
     renderEditorControls();
@@ -97,9 +94,6 @@ export function mountApp(): void {
   let sample: { prefix: string; text: string } | undefined;
   let analysisTimer: ReturnType<typeof setTimeout> | undefined;
   let notificationTimer: ReturnType<typeof setTimeout> | undefined;
-  const accepted = new Map<number, Correction[]>();
-  let manualBefore: string | undefined;
-  let manualTimer: ReturnType<typeof setTimeout> | undefined;
 
   function notify(message: string): void {
     clearTimeout(notificationTimer);
@@ -141,66 +135,16 @@ export function mountApp(): void {
     recheck.disabled = !length || composing || state.review !== undefined;
   }
 
-  function rememberCandidates(applied: readonly { suggestion: Suggestion; replacement: string }[]): void {
-    const choices = new Map<string, string>();
-    for (const { suggestion, replacement } of applied) {
-      if (suggestion.replacements.length < 2) continue;
-      const reading = candidateReading(suggestion, replacement);
-      if (reading !== undefined) choices.set(reading, replacement);
-    }
-    preferences.setCandidates(choices);
-  }
-
-  function flushManualCorrection(): void {
-    clearTimeout(manualTimer);
-    const before = manualBefore;
-    manualBefore = undefined;
-    if (before === undefined || !correctionMemory.active()) return;
-    const record = manualFeedback(before, state.text, correctionMemory.records());
-    if (!record) return;
-    typing = undefined;
-    rememberAction([record]);
-    correctionMemory.save([record]);
-  }
-
-  function rememberAction(records: Correction[]): void {
-    if (!records.length) return;
-    accepted.set(state.version, records);
-    if (accepted.size > 50) accepted.delete(accepted.keys().next().value!);
-  }
-
-  function rememberCorrections(text: string, applied: readonly { suggestion: Suggestion; replacement: string }[]): void {
-    if (!correctionMemory.active()) return;
-    const protectedText = protectedRanges(text);
-    const history = correctionMemory.records();
-    const records: Correction[] = [];
-    const contextual: Correction[] = [];
-    for (const { suggestion, replacement } of applied) {
-      const source = suggestion.category === "gemini" ? "gemini" : "rule";
-      const edit = { ...suggestion, replacement };
-      const record = makeCorrection(text, edit, source, false, protectedText, history);
-      if (!record) continue;
-      contextual.push(record);
-      const spelling = suggestion.category === "spelling" && suggestion.confidence === "high";
-      const savedRecord = spelling ? makeCorrection(text, edit, source, true, protectedText, history) : record;
-      if (savedRecord) records.push(savedRecord);
-    }
-    rememberAction(contextual);
-    correctionMemory.save(records);
-  }
-
   function applySuggestion(suggestion: Suggestion, replacement = selections.get(suggestion.id) ?? suggestion.replacements[0]): void {
     const { start, end, original } = suggestion;
     if (pending || composing || replacement === undefined) return;
     try {
-      flushManualCorrection();
-      const before = state.text;
+      const choice = saved.remember && !state.review ? candidateKey(suggestion, replacement) : undefined;
       const selection = state.apply([{ start, end, original, replacement }], readSelection());
       if (!selection) return;
       typing = undefined;
       updateEditor(selection);
-      rememberCandidates([{ suggestion, replacement }]);
-      rememberCorrections(before, [{ suggestion, replacement }]);
+      if (choice) preferences.score(choice);
       notify(t("已套用 1 項修正。"));
       refresh(0);
     } catch (error) {
@@ -220,7 +164,7 @@ export function mountApp(): void {
     original.type = "button";
     original.setAttribute("aria-label", t("定位「{text}」", { text: visibleText(suggestion.original) }));
     original.addEventListener("click", () => highlights.reveal(suggestion));
-    const needsChoice = suggestion.reviewOnly && suggestion.replacements.length > 1;
+    const needsChoice = suggestion.replacements.length > 1;
     let replacement = selections.get(suggestion.id) ?? (needsChoice ? undefined : suggestion.replacements[0]);
     const proposed = element("span", "suggestion-replacement", replacement === undefined ? t("請選擇候選") : suggestion.category === "gemini"
       ? visibleReplacement(replacement) : visibleText(replacement));
@@ -272,8 +216,8 @@ export function mountApp(): void {
   }
 
   function allSuggestions(): Suggestion[] {
-    const available = withCorrectionMemory(state.text, state.review ?? suggestions, correctionMemory.records(), state.review === undefined);
-    return state.visible(available).map((suggestion) => rankCandidates(suggestion, saved.candidates));
+    const available = state.visible(state.review ?? suggestions);
+    return saved.remember && !state.review ? available.map(s => rankCandidates(s, saved.scores)) : available;
   }
 
   let visible: Suggestion[] = [];
@@ -350,17 +294,7 @@ export function mountApp(): void {
     const joinsTyping = /^(insertText|deleteContentBackward|deleteContentForward)$/.test(kind);
     const merge = Boolean(joinsTyping && before && typing && typing.kind === kind && time - typing.time < 800
       && before.start === before.end && before.start === typing.after.start && before.end === typing.after.end);
-    const previousText = state.text;
     if (!state.edit(value, before, merge)) return;
-    const replacedDraft = previousText.length > 0 && before?.start === 0 && before.end === previousText.length;
-    if (replacedDraft || (kind === "insertFromPaste" && !before)) {
-      manualBefore = undefined;
-      clearTimeout(manualTimer);
-    } else if (correctionMemory.active()) {
-      manualBefore ??= previousText;
-      clearTimeout(manualTimer);
-      manualTimer = setTimeout(flushManualCorrection, 700);
-    }
     typing = joinsTyping ? { kind, time, after: readSelection() } : undefined;
     refresh();
   }
@@ -377,7 +311,6 @@ export function mountApp(): void {
       return;
     }
     typing = undefined;
-    flushManualCorrection();
     if (!state.edit(text, readSelection())) return;
     sample = { prefix, text: example.text };
     const end = text.length;
@@ -395,19 +328,10 @@ export function mountApp(): void {
 
   function restore(direction: "undo" | "redo"): void {
     if (composing) return;
-    const previous = state.version;
     const selection = state[direction](readSelection());
     if (!selection) return;
     const html = formattedHistory.get(state.version);
     if (html !== undefined) source.innerHTML = html;
-    const action = accepted.get(direction === "undo" ? previous : state.version);
-    if (action) {
-      correctionMemory.save(action.map(record => direction === "redo" ? record : {
-        ...record, source: record.source === "reverted" ? "manual" : "reverted",
-      }));
-    }
-    manualBefore = undefined;
-    clearTimeout(manualTimer);
     typing = undefined;
     updateEditor(selection);
     refresh(0);
@@ -417,10 +341,7 @@ export function mountApp(): void {
   function updatePreferences(value: Preferences): void {
     const previous = saved;
     saved = value;
-    if (value.candidates.size !== previous.candidates.size
-      || [...value.candidates].some(([reading, word]) => previous.candidates.get(reading) !== word)) {
-      renderSuggestions();
-    }
+    if (value.remember !== previous.remember || value.scores !== previous.scores) renderSuggestions();
   }
 
   source.addEventListener("paste", () => {
@@ -469,7 +390,6 @@ export function mountApp(): void {
   clear.addEventListener("click", () => {
     if (composing) return;
     typing = undefined;
-    flushManualCorrection();
     if (!state.edit("", readSelection())) return;
     updateEditor({ start: 0, end: 0 });
     refresh(0);
@@ -499,14 +419,10 @@ export function mountApp(): void {
     const edits = applied.map(({ suggestion: { start, end, original }, replacement }) =>
       ({ start, end, original, replacement }));
     try {
-      flushManualCorrection();
-      const before = state.text;
       const selection = state.apply(edits, readSelection());
       if (!selection) return;
       typing = undefined;
       updateEditor(selection);
-      rememberCandidates(applied);
-      rememberCorrections(before, applied);
       notify(t("已套用 {count} 項修正。", { count: edits.length }));
       refresh(0);
     } catch (error) {
@@ -543,8 +459,7 @@ export function mountApp(): void {
         renderModelStatus();
       }
       const prepared = restoreZhuyinKeys(text, rules);
-      return { text: prepared, rules, preferences: correctionMemory.shareWithGemini()
-        ? geminiPreferences(prepared, correctionMemory.records()) : [] };
+      return { text: prepared, rules };
     },
     showSuggestions(original, corrected, rules) {
       const next = geminiSuggestions(original, corrected, rules);
@@ -561,28 +476,24 @@ export function mountApp(): void {
       return next.length;
     },
   });
-  const correctionMemory = mountCorrectionMemory(required("#correction-memory"), () => {
-    if (!correctionMemory.active()) {
-      accepted.clear();
-      manualBefore = undefined;
-      clearTimeout(manualTimer);
-    }
-    renderSuggestions();
-  }, notify);
   const preferences = mountPreferences(
     required("#personal-preferences"), required<HTMLButtonElement>("#account-action"), updatePreferences, notify,
-    (session) => {
-      gemini.setAccount(session);
-      correctionMemory.setAccount(session);
-    },
+    session => gemini.setAccount(session),
   );
+  mountDictation(source, () => composing ? undefined : state.version, (text, selection, version) => {
+    if (composing || state.version !== version || source.value !== state.text) return false;
+    if (!state.edit(text, selection)) return true;
+    typing = undefined;
+    updateEditor();
+    refresh(0);
+    return true;
+  });
   onLocaleChange(renderSuggestions);
   onLocaleChange(renderModelStatus);
   // Respect browser-restored drafts without persisting any text ourselves.
   updateEditor();
   refresh();
   window.addEventListener("pagehide", () => {
-    flushManualCorrection();
     clearTimeout(analysisTimer);
     clearTimeout(notificationTimer);
     revision++;
