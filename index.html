@@ -177,20 +177,23 @@
             </div>
           </div>
           <div class="dictation">
-            <button id="mic" type="button" aria-controls="speech-panel" aria-expanded="false">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>
-              <span data-i18n>語音輸入</span>
-            </button>
+            <div class="speech-controls">
+              <button id="mic" type="button" aria-describedby="speech-status" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>
+                <span data-i18n>語音輸入</span>
+              </button>
+              <select data-i18n id="speech-language" aria-label="語音辨識語言" aria-describedby="speech-hint">
+                <option data-i18n value="auto">自動</option>
+                <option data-i18n value="zh-TW">中文</option>
+                <option data-i18n value="en-US">英文</option>
+              </select>
+            </div>
+            <span data-i18n id="speech-hint">自動依文稿或介面選擇語言</span>
             <span id="speech-status" role="status"></span>
+            <button id="speech-cancel" data-i18n type="button" hidden>取消</button>
             <div id="speech-panel" hidden>
-              <p data-i18n>瀏覽器可能將音訊傳給語音服務商。Grammend 不儲存錄音，會保留辨識出的標點。</p>
-              <div class="speech-actions">
-                <select data-i18n id="speech-language" aria-label="語音辨識語言">
-                  <option value="zh-TW">中文（台灣）</option><option value="en-US">English (US)</option>
-                </select>
-                <button id="speech-start" type="button" disabled></button>
-                <button id="speech-cancel" data-i18n type="button">取消</button>
-              </div>
+              <p data-i18n id="speech-disclosure">瀏覽器可能將音訊傳給語音服務商。Grammend 不儲存錄音，會保留辨識出的標點。</p>
+              <button id="speech-start" type="button" aria-describedby="speech-disclosure" data-i18n>同意並開始</button>
             </div>
           </div>
           <p class="gemini-status" id="model-status" role="status" hidden></p>
