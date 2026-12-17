@@ -1,5 +1,6 @@
 import loader from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url";
 import * as ort from "onnxruntime-web/wasm";
+import projection from "../data/english-projection.json";
 import mapping from "../data/bert-t2s.json";
 import { readAsset } from "./model-store";
 import type { Suggestion } from "./types";
@@ -66,6 +67,21 @@ export function exposeDecoder(data: ArrayBuffer) {
   return true;
 }
 
+// Only mutate the private response buffer. The byte offsets belong to one exact
+// graph, so even a same-size model update must be revalidated before patching.
+export async function prepareEnglishProjection(data: ArrayBuffer) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+  const sha = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
+  if (sha !== projection.source) throw Error("Unrecognized English model");
+  const bytes = new Uint8Array(data);
+  const { to, start, end } = projection.move;
+  bytes.copyWithin(to, start, end);
+  for (const write of projection.writes) {
+    bytes.set(Uint8Array.from(atob(write.bytes), c => c.charCodeAt(0)), write.at);
+  }
+  if (!exposeDecoder(data)) throw Error("Missing decoder output");
+}
+
 async function create(lang: Language): Promise<Session> {
   initialized ??= readAsset("ort-wasm-simd-threaded.wasm")
     .then((data) => {
@@ -88,7 +104,7 @@ async function create(lang: Language): Promise<Session> {
     vocab.get(lang === "zh" ? (simplified[s] ?? s) : s.toLowerCase()) ?? vocab.get(s) ?? 100;
   const tokens = (s: string) => (lang === "zh" ? Array.from(s.replace(/\s/g, ""), token) : wordPieces(s, vocab));
   const data = await readAsset(lang === "zh" ? "zh.onnx" : "en.onnx");
-  const withHidden = lang === "en" && exposeDecoder(data);
+  if (lang === "en") await prepareEnglishProjection(data);
   const session = await ort.InferenceSession.create(data, {
     executionProviders: ["wasm"],
   });
@@ -101,17 +117,23 @@ async function create(lang: Language): Promise<Session> {
     const key = ids.join(",");
     const cached = memo.get(key);
     if (cached) return cached;
+    const mask = left.length + 1;
     const feeds: Record<string, ort.Tensor> = {};
     for (const name of session.inputNames) {
+      if (lang === "en" && name === "mask_index") {
+        feeds[name] = new ort.Tensor("int64", BigInt64Array.of(BigInt(mask)), [1]);
+        continue;
+      }
       const input = name === "input_ids" ? ids : ids.map(() => (name === "attention_mask" ? 1 : 0));
       feeds[name] = new ort.Tensor("int64", BigInt64Array.from(input, BigInt), [1, ids.length]);
     }
     const output = await session.run(feeds);
     try {
       const logits = output[session.outputNames[0]!]!;
-      const mask = left.length + 1;
-      const scores = (logits.data as Float32Array).slice(mask * words.length, (mask + 1) * words.length);
-      const hidden = withHidden
+      // English Gather projects just the requested row. Chinese still returns the sequence.
+      const offset = lang === "en" ? 0 : mask * words.length;
+      const scores = (logits.data as Float32Array).slice(offset, offset + words.length);
+      const hidden = lang === "en"
         ? (output[decoderInput]!.data as Float32Array).slice(mask * 768, (mask + 1) * 768)
         : undefined;
       if (memo.size >= 24) memo.delete(memo.keys().next().value!);

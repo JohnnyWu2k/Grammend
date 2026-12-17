@@ -263,6 +263,7 @@ export const english: Readonly<Record<string, string>> = {
   "Gemini 暫時無法使用，請稍後再試。": "Gemini is temporarily unavailable. Try again later.",
   "Gemini 未傳回完整的修復結果。": "Gemini returned an incomplete result.",
   "修復結果超過編輯器字元上限。": "The result exceeds the editor’s character limit.",
+  "請依上下文確認拼字。": "Check the spelling in context.",
   "常見英文誤拼。": "Common English misspelling.",
   "與常用字相差一個編輯步驟，也可能是專有名詞。": "One edit away from a common word. This could also be a proper noun.",
   "英文第一人稱 I 使用大寫。": "Capitalize the English pronoun I.",

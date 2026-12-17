@@ -1,3 +1,4 @@
+import { reviewSpelling } from "./english-spelling";
 import { reviewTense } from "./english-tense";
 import { readAsset } from "./model-store";
 import { balanced } from "./bert-chinese";
@@ -112,6 +113,7 @@ export async function analyzeInBrowser(text: string, options: AnalysisOptions): 
   if (englishContext && !unavailable.includes("english")) {
     try {
       await reviewTense(text, result, budget);
+      await reviewSpelling(text, result, budget, () => bert("en"));
     } catch {
       unavailable.push("english");
     }

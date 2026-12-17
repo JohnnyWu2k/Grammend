@@ -83,3 +83,13 @@ USCIS civics test (2025), U.S. federal English questions via USAHello.
 2008 questions via Smithsonian Preparing for the Oath were used for evaluation.
 No translations, multimedia, feedback or study guides are bundled.
 See model/us for source links and hashes.
+
+The optional English spelling reranker bundled in the analyzer worker uses
+features derived from 1,870 English Wikipedia articles and original examples.
+English Wikipedia contributors, 20231101.en snapshot
+https://huggingface.co/datasets/wikimedia/wikipedia/tree/ad5752b5e625abfcdeefe5ae0ad2c3721c4b2619/20231101.en
+See english-spelling-articles.txt for page IDs and https://en.wikipedia.org/?curid=ID
+for each article's history. Sentences were filtered and corrupted with synthetic
+typos, scored using frozen BERT features, and used to fit a 40-tree ranker.
+The derived spelling weights are distributed under CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
